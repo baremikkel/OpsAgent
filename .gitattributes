@@ -1,0 +1,9 @@
+# Normalisér linjeskift i git
+* text=auto
+
+# Shell-scripts SKAL have Linux-linjeskift, også når de redigeres fra Windows
+*.sh text eol=lf
+
+# Python- og konfigurationsfiler køres på Linux, så brug også LF her
+*.py text eol=lf
+*.toml text eol=lf

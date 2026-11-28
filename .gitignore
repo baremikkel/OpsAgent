@@ -1,0 +1,28 @@
+# Hemmeligheder: må ALDRIG committes
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Lokale data, der bygges igen per maskine
+chroma/
+*.sqlite
+*.sqlite3
+logs/
+
+# Konfiguration per maskine
+config.local.toml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
