@@ -1,9 +1,13 @@
-# Dagsnote: ÅÅÅÅ-MM-DD (uge XX, dag)
+# Dagsnote: ÅÅÅÅ-MM-DD (ugedag)
 
-**Dagens emne fra planen:** _(udfyldes af /dagsstart)_
+**Plandage:** _(udfyldes af /dagsstart, f.eks. P02. Hvis du arbejder forud, tilføjer /dagsstart næste flere, f.eks. P02, P03.)_
+**Tempo:** _(udfyldes af /dagsstart, f.eks. "1 dag foran planen")_
 **Tid brugt:** _ timer
 
-## 🎯 Mål for i dag
+<!-- Mål, læst og kursus står samlet for alle plandage i noten.
+     Når du arbejder forud, får hver ekstra plandag sit eget mål-afsnit nedenfor. -->
+
+## 🎯 Mål: PXX <emne>
 - [ ] 
 - [ ] 
 

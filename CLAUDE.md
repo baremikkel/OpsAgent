@@ -18,6 +18,7 @@ Det her er et **træningsprojekt**. Mikkel lærer AI-udvikling (Claude API, vær
 - Konfiguration per maskine i `config.local.toml` (git-ignoreret), med `config.example.toml` som skabelon.
 - Primær maskine: Ubuntu-desktop. Sekundær: Windows med WSL2.
 
-## Skills
-- `/dagsstart` opretter dagens note ud fra planen.
-- `/dagsreview` gennemgår dagens note og kodeændringer og skriver feedback i noten.
+## Plandage og skills
+- Forløbet følger **plandage** P01–P26 og ikke kalenderen. Fremskridtet står i `notes/fremskridt.md`. Én dagsnote kan dække flere plandage.
+- `/dagsstart` opretter dagens note med den næste plandag, der ikke er lavet. `/dagsstart næste` tilføjer den følgende plandag til samme note, og `/dagsstart PXX` vælger en bestemt plandag.
+- `/dagsreview` gennemgår dagens note og kodeændringer, skriver feedback i noten og opdaterer `fremskridt.md`.
