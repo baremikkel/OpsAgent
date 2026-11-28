@@ -24,6 +24,9 @@ cp config.example.toml config.local.toml   # tilpas til maskinen
 ```
 Hele opsætningen for Ubuntu og Windows/WSL er beskrevet i [træningsplanen](docs/traeningsplan-december-opsagent.md#️-opsætning-på-to-maskiner).
 
+## Daglig rytme med noter og feedback
+Kør `/dagsstart` i Claude Code, når dagen begynder. Skriv noter i `notes/<dato>.md` undervejs. Kør `/dagsreview`, når du er færdig for dagen. Se [notes/README.md](notes/README.md).
+
 ## Struktur (planlagt)
 ```
 src/opsagent/   kode (CLI, værktøjer, agent, RAG, MCP-server, LangGraph)
@@ -33,4 +36,6 @@ evals/          testlogs og evaluering
 skills/         Agent Skills (linux-triage)
 tests/          pytest
 docs/           træningsplan og dokumentation
+notes/          daglige noter med feedback fra Claude
+.claude/skills/ /dagsstart og /dagsreview
 ```
