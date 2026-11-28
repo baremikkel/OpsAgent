@@ -21,6 +21,9 @@ logs/
 # Konfiguration per maskine
 config.local.toml
 
+# Claude Code: personlige indstillinger (skills og CLAUDE.md committes)
+.claude/settings.local.json
+
 # Editor / OS
 .vscode/
 .idea/
