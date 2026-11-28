@@ -1,0 +1,21 @@
+# Kopiér til config.local.toml på hver maskine og tilpas den.
+# config.local.toml er git-ignoreret, fordi services og stier er forskellige fra maskine til maskine.
+
+[machine]
+# "desktop" = din rigtige maskine (kun læsende værktøjer)
+# "test"    = opstest-VM'en eller WSL (her må tingene gå i stykker)
+role = "desktop"
+
+[services]
+# Agenten må KUN se og (fra uge 53) genstarte services på denne liste.
+allowlist = ["nginx", "ssh", "cron"]
+
+[tools]
+# Skrivende værktøjer (f.eks. restart_service) er slået fra som standard.
+allow_write = false
+max_log_lines = 200
+
+[paths]
+runbooks = "runbooks"
+chroma_dir = "chroma"
+audit_log = "logs/audit.log"
