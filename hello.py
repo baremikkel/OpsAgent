@@ -4,7 +4,6 @@ import os
 
 load_dotenv()
 
-API_KEY = os.getenv("ANTHROPIC_API_KEY")
 AI_MODEL = os.getenv("OPSAGENT_MODEL")
 
 client = Anthropic()
