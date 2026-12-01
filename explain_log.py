@@ -18,9 +18,9 @@ def analyze_log(log_message: str) -> LogAnalysis:
     message = None
     MAX_ATTEMPTS = 3
     messages = [{
-                        "role": "user",
-                        "content": f"<log>{log_message}</log>"
-                    }]
+        "role": "user",
+        "content": f"<log>{log_message}</log>"
+    }]
     for attempts in range(MAX_ATTEMPTS):
         try:
             message = client.messages.parse(
