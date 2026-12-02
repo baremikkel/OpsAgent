@@ -11,9 +11,6 @@ AI_MODEL = os.getenv("OPSAGENT_MODEL")
 
 client = Anthropic()
 
-args = ["journalctl", "-n", "200", "--no-pager"]
-log_message = subprocess.check_output(args, text=True)
-
 def analyze_log(log_message: str) -> LogAnalysis:
     message = None
     MAX_ATTEMPTS = 3
@@ -49,5 +46,7 @@ def analyze_log(log_message: str) -> LogAnalysis:
             })
 
 if __name__ == "__main__":
+    args = ["journalctl", "-n", "200", "--no-pager"]
+    log_message = subprocess.check_output(args, text=True)
     log_analysis = analyze_log(log_message)
     print(log_analysis)
