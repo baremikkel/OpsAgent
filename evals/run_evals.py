@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from datetime import datetime
+import time
 from dotenv import load_dotenv
 import os, json, re
 from opsagent.explain_log import analyze_log
@@ -25,7 +26,6 @@ def eval_promt(analysis: LogAnalysis, expected: dict) -> dict:
     severity_match = analysis.severity == expected["severity"]
     service_match = normalize(analysis.service) == normalize(expected["service"])
     cause_keywords = expected.get("cause_keywords", [])
-    # Keywords er engelske, så der søges i loguddragene og ikke i den danske forklaring
     evidence = "\n".join(analysis.evidence).lower()
     cause_keyword_match = (
         sum(keyword.lower() in evidence for keyword in cause_keywords)
@@ -56,7 +56,9 @@ def analyze_logs(logs_list: Path, expected_results: dict) -> list:
         with open(log_file, "r") as lf:
             log_message = lf.read()
         try:
-            analysis = analyze_log(log_message)
+            start = time.perf_counter()
+            analysis, usage = analyze_log(log_message)
+            run_time = time.perf_counter() - start
             if analysis is None:
                 results.append({
                     "log_file": log_file.name,
@@ -73,7 +75,12 @@ def analyze_logs(logs_list: Path, expected_results: dict) -> list:
                 "log_file": log_file.name,
                 "analysis": analysis.model_dump(),
                 "expected": expected,
-                "eval_result": eval_result
+                "eval_result": eval_result,
+                "seconds": round(run_time, 2),
+                "usage": usage.model_dump(include={
+                    "input_tokens", "output_tokens",
+                    "cache_creation_input_tokens", "cache_read_input_tokens",
+                }),
             })
         except ValidationError as ve:
             print(f"Validation error for {log_file.name}: {ve}")
@@ -122,12 +129,28 @@ def failed_logs(results: list) -> list:
             failed.append({"log_file": result["log_file"], "failed_fields": fields})
     return failed
 
-def save_results(scores: dict, failed: list, results: list) -> Path:
+def usage_total(results: list):
+    """Calculates the total usage from the results."""
+    total_usage = {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "seconds": 0,
+    }
+    for result in results:
+        values = {**result.get("usage", {}), "seconds": result.get("seconds", 0)}
+        for key in total_usage.keys():
+            total_usage[key] += values.get(key) or 0
+    total_usage["seconds"] = round(total_usage["seconds"], 2)
+    return total_usage
+
+def save_results(scores: dict, failed: list, results: list, totals: dict) -> Path:
     """Saves a run to evals/results/<timestamp>.json."""
     results_dir = Path(__file__).parent / "results"
     results_dir.mkdir(exist_ok=True)
     result_file = results_dir / f"{datetime.now():%Y-%m-%dT%H-%M-%S}.json"
-    run = {"model": AI_MODEL, "scores": scores, "failed": failed, "results": results}
+    run = {"model": AI_MODEL, "scores": scores, "failed": failed, "results": results, "totals": totals}
     with open(result_file, "w", encoding="utf-8") as jsn:
         json.dump(run, jsn, indent=2, ensure_ascii=False)
     return result_file
@@ -139,9 +162,11 @@ if __name__ == "__main__":
     results = analyze_logs(logs_list, expected_results)
     scores = score_results(results)
     failed = failed_logs(results)
-    result_file = save_results(scores, failed, results)
+    totals = usage_total(results)
+    result_file = save_results(scores, failed, results, totals)
 
     print(json.dumps(scores, indent=2, ensure_ascii=False))
+    print(json.dumps(totals, indent=2, ensure_ascii=False))
     print(f"\nFejlede logs: {len(failed)}/{len(results)}")
     for entry in failed:
         print(f"  {entry['log_file']}: {', '.join(entry['failed_fields'])}")
