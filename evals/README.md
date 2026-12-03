@@ -11,7 +11,7 @@ Filformatet er en samlet expected.json fil
 ### Service navngivning
 alle services skal være lowercase
 ### Severity-skala
-- Info: Hvis loggen kun viser ukritisk information
-- Warning: Hvis programmet virker, men burde blive fikset
-- Error: Hvis programmet slet ikke virker men ikke har en påvirkning på operativ systemet
-- Critical: Hvis programmet ikke virker og det har konsekvenser for operativ systemet
+- Info: Normal drift
+- Warning: Virker men der er nogle problemer
+- Error: Service fejler
+- Critical: System eller data er i fare

@@ -51,14 +51,17 @@ Se på disse ting, i denne rækkefølge:
 - Ændr kun linjer for plandage i dagens note, og status-linjen.
 
 ## 4. Skriv feedbacken
-Tilføj et afsnit **nederst** i `notes/<dato>.md`. Ret ikke noget af det, han selv har skrevet.
+Tilføj **ét afsnit per plandag** nederst i `notes/<dato>.md`, i plandagenes rækkefølge. Ret ikke noget af det, han selv har skrevet.
+- Læg hvert punkt under den plandag, det handler om. Punkter, der gælder flere plandage, skrives kun én gang, under den første af dem.
+- **Tempo** og **Forslag til i morgen** skrives kun i det sidste afsnit.
+- Plandage, der allerede har et feedbackafsnit i noten, får ikke et nyt, medmindre der er lavet mere på dem siden. Skriv i så fald kun det nye i et afsnit med `(opfølgning)` i overskriften.
 
 ```markdown
 ---
-## 🤖 Feedback fra Claude (<dato>)
+## 🤖 Feedback fra Claude: P02 <emne> (<dato>)
 
-**Kort sagt:** <1–2 sætninger om dagen>
-**Plandage:** P02 ✅ · P03 🟡 (mangler: …) · **Tempo:** <f.eks. 1 dag foran>
+**Kort sagt:** <1–2 sætninger om plandagen>
+**Status:** ✅ færdig / 🟡 delvist (mangler: …) / ikke startet · **Tempo:** <f.eks. 1 dag foran> (kun i sidste afsnit)
 
 ### ✅ Godt
 - ...
@@ -75,12 +78,12 @@ Tilføj et afsnit **nederst** i `notes/<dato>.md`. Ret ikke noget af det, han se
 ### ❓ Svar på dine spørgsmål
 - **<spørgsmål>:** ...
 
-### ➡️ Forslag til i morgen
+### ➡️ Forslag til i morgen (kun i sidste afsnit)
 - Næste plandag: PXX <emne>
 - ...
 ```
 
-Hold feedbacken fokuseret: kvalitet frem for mængde, og højst ca. 40 linjer.
+Hold feedbacken fokuseret: kvalitet frem for mængde, og højst ca. 40 linjer per plandag.
 
 ## 5. Afslut
 - Skriv et resumé på 3–5 linjer i chatten, med plandage og tempo først.
