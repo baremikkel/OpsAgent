@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 from anthropic import Anthropic
+from anthropic.types import Usage
 import os, subprocess
 
 from pydantic import ValidationError
@@ -11,8 +12,7 @@ AI_MODEL = os.getenv("OPSAGENT_MODEL")
 
 client = Anthropic()
 
-def analyze_log(log_message: str) -> LogAnalysis:
-    message = None
+def analyze_log(log_message: str) -> tuple[LogAnalysis, Usage]:
     MAX_ATTEMPTS = 3
     messages = [{
         "role": "user",
@@ -20,7 +20,7 @@ def analyze_log(log_message: str) -> LogAnalysis:
     }]
     for attempts in range(MAX_ATTEMPTS):
         try:
-            message = client.messages.parse(
+            with client.messages.stream(
                 model=AI_MODEL,
                 max_tokens=5000,
                 system="""
@@ -46,8 +46,12 @@ def analyze_log(log_message: str) -> LogAnalysis:
                 """,
                 messages=messages,
                 output_format=LogAnalysis
-            )
-            return message.parsed_output
+            ) as stream:
+                for text in stream.text_stream:
+                    print(text, end="", flush=True)
+                message = stream.get_final_message()
+            print()
+            return message.parsed_output, message.usage
         except ValidationError as ve:
             print(f"Attempt {attempts + 1}/{MAX_ATTEMPTS}: Error occurred while parsing log message: {ve}")
             if attempts == MAX_ATTEMPTS - 1:
@@ -64,5 +68,6 @@ def analyze_log(log_message: str) -> LogAnalysis:
 if __name__ == "__main__":
     args = ["journalctl", "-n", "200", "--no-pager"]
     log_message = subprocess.check_output(args, text=True)
-    log_analysis = analyze_log(log_message)
+    log_analysis, usage = analyze_log(log_message)
     print(log_analysis)
+    print(usage)
