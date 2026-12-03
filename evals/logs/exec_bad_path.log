@@ -1,0 +1,5 @@
+Dec 03 17:14:09 opstest systemd[1]: Started report-gen.service - Nightly report generator.
+Dec 03 17:14:09 opstest (report-genrator)[25526]: report-gen.service: Unable to locate executable '/usr/local/bin/report-genrator': No such file or directory
+Dec 03 17:14:09 opstest (report-genrator)[25526]: report-gen.service: Failed at step EXEC spawning /usr/local/bin/report-genrator: No such file or directory
+Dec 03 17:14:09 opstest systemd[1]: report-gen.service: Main process exited, code=exited, status=203/EXEC
+Dec 03 17:14:09 opstest systemd[1]: report-gen.service: Failed with result 'exit-code'.

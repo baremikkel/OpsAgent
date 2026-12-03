@@ -5,13 +5,13 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 3 af 26 plandage færdige · Næste plandag: P04 · 2 dage foran (P04 er planlagt 3/12)
+**Status:** 4 af 26 plandage færdige · Næste plandag: P05 · 1 dag foran (P05 er planlagt 4/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
 - [x] P02 · 1/12 · Beskeder, systemprompts og samtaler ✅ 2026-12-01
 - [x] P03 · 2/12 · Struktureret output ✅ 2026-12-01
-- [ ] P04 · 3/12 · Evaluering af prompts
+- [x] P04 · 3/12 · Evaluering af prompts ✅ 2026-12-03
 - [ ] P05 · 4/12 · Streaming, tokens og omkostninger
 - [ ] P06 · 5/12 · Projektdag: CLI, tests og README
 
