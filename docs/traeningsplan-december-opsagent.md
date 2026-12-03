@@ -140,7 +140,7 @@ Hvis det mangler, så tilføj det og kør `wsl --shutdown` i PowerShell. Kør de
 | Ubuntu-desktop (primær) + WSL2 på Windows (sekundær) | Gratis |
 | [Multipass](https://canonical.com/multipass) (test-VM) | Gratis |
 | Python 3.12 med [uv](https://docs.astral.sh/uv/) | Gratis |
-| [Claude Academy-kurser](https://anthropic.skilljar.com/) | Gratis |
+| [Claude Academy-kurser](https://academy.claude.com/courses) | Gratis |
 | [LangChain Academy, *Introduction to LangGraph*](https://academy.langchain.com/courses/intro-to-langgraph) | Gratis |
 | [ChromaDB](https://docs.trychroma.com/) + lokale embeddings (sentence-transformers) | Gratis |
 | Claude API (brug **Haiku** til udvikling) | ca. 5–15 USD i alt. **Sæt en udgiftsgrænse i konsollen.** |
@@ -191,7 +191,7 @@ opsagent/
   - Claude Docs: [*Intro to Claude*](https://platform.claude.com/docs/en/intro) og [*Models overview*](https://platform.claude.com/docs/en/about-claude/models/overview). Forstå forskellen på Haiku, Sonnet og Opus.
   - Claude Docs: [*API overview*](https://platform.claude.com/docs/en/api/overview), om API-nøgler og rate limits.
   - [uv-dokumentationen](https://docs.astral.sh/uv/) og [Multipass](https://canonical.com/multipass) til opsætningen.
-- 🎓 **Kursus:** [*Building with the Claude API*](https://anthropic.skilljar.com/), introduktion og adgang til API'et
+- 🎓 **Kursus:** [*Building with the Claude API*](https://academy.claude.com/courses/building-with-the-claude-api), introduktion og adgang til API'et
 - 🛠️ **Øvelse:**
   1. Sæt Ubuntu-desktoppen op som beskrevet i **"Opsætning på to maskiner"**: uv, `systemd-journal`-gruppen og Multipass-VM'en `opstest`.
   2. Klon repoet med `git clone https://github.com/baremikkel/OpsAgent.git`. Grundfilerne (`.gitignore`, `.gitattributes`, `config.example.toml`) er der allerede. Kør `uv init` inde i mappen for at oprette `pyproject.toml`.
@@ -312,7 +312,7 @@ opsagent/
 
 ### Mandag 14/12: Introduktion til MCP
 - 📖 **Læs:** modelcontextprotocol.io, [*Introduction*](https://modelcontextprotocol.io/docs/getting-started/intro) og [*Architecture overview*](https://modelcontextprotocol.io/docs/learn/architecture) (klienter, servere, transport)
-- 🎓 **Kursus:** [*Introduction to Model Context Protocol*](https://anthropic.skilljar.com/), første halvdel
+- 🎓 **Kursus:** [*Introduction to Model Context Protocol*](https://academy.claude.com/courses/introduction-to-model-context-protocol), første halvdel
 - 🛠️ **Øvelse:**
   - Installér [MCP's Python-SDK](https://github.com/modelcontextprotocol/python-sdk): `uv add "mcp[cli]"`.
   - Kør et eksempel og undersøg det med [**MCP Inspector**](https://github.com/modelcontextprotocol/inspector): `npx @modelcontextprotocol/inspector`.
@@ -347,7 +347,7 @@ opsagent/
   3. Lav en **audit-log**, der skriver hvert værktøjskald med tidsstempel og argumenter til en fil.
 
 ### Lørdag 19/12: Projektdag med Claude Code
-- 🎓 **Kursus:** [*Claude Code in Action*](https://anthropic.skilljar.com/)
+- 🎓 **Kursus:** [*Claude Code in Action*](https://academy.claude.com/courses/claude-code-in-action)
 - 🛠️ **Øvelse:**
   - Brug Claude Code til at skrive tests til MCP-serveren.
   - Sæt **GitHub Actions** op, så `pytest` og `ruff` kører ved hvert push.
@@ -359,7 +359,7 @@ opsagent/
 
 ### Mandag 21/12: Agent Skills
 - 📖 **Læs:** Anthropic Engineering, [**"Equipping agents for the real world with Agent Skills"**](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
-- 🎓 **Kursus:** [*Introduction to Agent Skills*](https://anthropic.skilljar.com/) og tag certifikatet 🎓
+- 🎓 **Kursus:** [*Introduction to Agent Skills*](https://academy.claude.com/courses/introduction-to-agent-skills) og tag certifikatet 🎓
 - 🛠️ **Øvelse:** Lav en skill, `skills/linux-triage/SKILL.md`, med din faste fejlsøgningsprocedure: tjek disk, så services, så logs, så runbooks. Brug den i Claude Code sammen med din MCP-server.
 
 ### Tirsdag 22/12: Context engineering
@@ -460,11 +460,11 @@ Brug ugen til det, du kom bagud med, eller til en ekstra funktion, f.eks. en lil
 - [Anthropics cookbook](https://github.com/anthropics/claude-cookbooks) med mange færdige eksempler på tool use og RAG
 
 ## Certifikater, du kan nå
-1. [Building with the Claude API](https://anthropic.skilljar.com/)
-2. [Introduction to Model Context Protocol](https://anthropic.skilljar.com/)
-3. [MCP: Advanced Topics](https://anthropic.skilljar.com/)
-4. [Claude Code in Action](https://anthropic.skilljar.com/)
-5. [Introduction to Agent Skills](https://anthropic.skilljar.com/)
+1. [Building with the Claude API](https://academy.claude.com/courses/building-with-the-claude-api)
+2. [Introduction to Model Context Protocol](https://academy.claude.com/courses/introduction-to-model-context-protocol)
+3. [MCP: Advanced Topics](https://academy.claude.com/courses/model-context-protocol-advanced-topics)
+4. [Claude Code in Action](https://academy.claude.com/courses/claude-code-in-action)
+5. [Introduction to Agent Skills](https://academy.claude.com/courses/introduction-to-agent-skills)
 6. [Introduction to LangGraph (LangChain Academy)](https://academy.langchain.com/courses/intro-to-langgraph)
 
-> Kursusnavnene og modulerne i Claude Academy kan ændre sig. Tjek den aktuelle liste på [anthropic.skilljar.com](https://anthropic.skilljar.com/), og tilpas dagene, så de passer til modulerne.
+> Kursusnavnene og modulerne i Claude Academy kan ændre sig. Tjek den aktuelle liste på [academy.claude.com](https://academy.claude.com/courses), og tilpas dagene, så de passer til modulerne.
