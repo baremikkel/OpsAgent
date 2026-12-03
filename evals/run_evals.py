@@ -2,7 +2,7 @@ from pathlib import Path
 
 from datetime import datetime
 from dotenv import load_dotenv
-import os, json
+import os, json, re
 from opsagent.explain_log import analyze_log
 
 from pydantic import ValidationError
@@ -16,16 +16,19 @@ AI_MODEL = os.getenv("OPSAGENT_MODEL")
 CAUSE_THRESHOLD = 0.5
 
 def normalize(service_name: str) -> str:
-    """Normalizes the service name by removing the .service suffix and converting to lowercase."""
-    return service_name.lower().strip().removesuffix(".service")
+    """Reduces a service name to the bare name: no .service suffix, instance or version."""
+    name = service_name.lower().strip().removesuffix(".service")
+    name = name.split("@")[0]
+    return re.sub(r"[-\s]v?\d+(\.\d+)*(-main)?$", "", name)
 
 def eval_promt(analysis: LogAnalysis, expected: dict) -> dict:
     severity_match = analysis.severity == expected["severity"]
     service_match = normalize(analysis.service) == normalize(expected["service"])
     cause_keywords = expected.get("cause_keywords", [])
-    probable_cause = analysis.probable_cause.lower()
+    # Keywords er engelske, så der søges i loguddragene og ikke i den danske forklaring
+    evidence = "\n".join(analysis.evidence).lower()
     cause_keyword_match = (
-        sum(keyword.lower() in probable_cause for keyword in cause_keywords)
+        sum(keyword.lower() in evidence for keyword in cause_keywords)
         / len(cause_keywords)
         if cause_keywords
         else 1.0

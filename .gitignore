@@ -17,6 +17,7 @@ chroma/
 *.sqlite
 *.sqlite3
 /logs/
+/evals/results/
 
 # Konfiguration per maskine
 config.local.toml

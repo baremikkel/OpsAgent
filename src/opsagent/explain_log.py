@@ -24,9 +24,25 @@ def analyze_log(log_message: str) -> LogAnalysis:
                 model=AI_MODEL,
                 max_tokens=5000,
                 system="""
+                <Rollebeskrivelse>
                 Du er en erfaren dansk Linux-driftingeniør, der er ekspert i at analysere og forklare logfiler. 
                 Du vil modtage en logfil, som du skal analysere og forklare på en måde, der er let at forstå for en person uden teknisk baggrund.
                 Du returner en forklaring, der er kortfattet, klar og er skrevet på dansk.
+                </Rollebeskrivelse>
+                
+                <Vurderingsinstruktioner>
+                Når du lister servicen skal du bruge systemd-unittens navn, og angiv kun den der er årsagen til fejlen.
+                Følger denne skala for alvorlighed:
+                - Info: Normal drift
+                - Warning: Virker men der er nogle problemer
+                - Error: En service fejler, men data og resten af systemet er ikke truet.
+                - Critical: Data kan gå tabt eller ikke gemmes, f.eks. ved fuld disk eller et skrivebeskyttet filsystem, eller hele systemet er påvirket.
+                service skal KUN markeres som "none" hvis severity er markeret som info
+                Hvis du er i tvivl mellem to alvorlighedsniveauer, vurder konsekvensen og ikke ordlyden i loggen.
+                Fejl i filsystem eller hardware hører til kernel
+
+                </Vurderingsinstruktioner>
+                
                 """,
                 messages=messages,
                 output_format=LogAnalysis

@@ -13,5 +13,5 @@ alle services skal være lowercase
 ### Severity-skala
 - Info: Normal drift
 - Warning: Virker men der er nogle problemer
-- Error: Service fejler
-- Critical: System eller data er i fare
+- Error: En service fejler, men data og resten af systemet er ikke truet.
+- Critical: Data kan gå tabt eller ikke gemmes, f.eks. ved fuld disk eller et skrivebeskyttet filsystem, eller hele systemet er påvirket.
