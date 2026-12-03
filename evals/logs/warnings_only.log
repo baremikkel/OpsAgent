@@ -1,0 +1,36 @@
+Dec 02 09:00:01 opstest CRON[21410]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 02 09:00:01 opstest CRON[21411]: (root) CMD (/usr/local/bin/disk-usage-check)
+Dec 02 09:00:01 opstest disk-usage-check[21412]: checking mount points: / /boot /var/lib/docker
+Dec 02 09:00:01 opstest disk-usage-check[21412]: OK: /boot is 31% full (612M of 1.9G used)
+Dec 02 09:00:01 opstest disk-usage-check[21412]: WARNING: / is 85% full (16.4G of 19.3G used, threshold 80%)
+Dec 02 09:00:01 opstest disk-usage-check[21412]: WARNING: /var/lib/docker is 82% full (41.0G of 50.0G used, threshold 80%)
+Dec 02 09:00:01 opstest CRON[21410]: pam_unix(cron:session): session closed for user root
+Dec 02 09:00:05 opstest systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 02 09:00:05 opstest systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 02 09:00:05 opstest systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 02 09:02:17 opstest chronyd[1233]: Source 185.125.190.56 offline
+Dec 02 09:02:17 opstest chronyd[1233]: Source 185.125.190.57 offline
+Dec 02 09:02:18 opstest chronyd[1233]: Can't synchronise: no selectable sources (2 unreachable sources)
+Dec 02 09:05:44 opstest systemd[1]: Starting apt-daily.service - Daily apt download activities...
+Dec 02 09:05:51 opstest systemd[1]: apt-daily.service: Deactivated successfully.
+Dec 02 09:05:51 opstest systemd[1]: Finished apt-daily.service - Daily apt download activities.
+Dec 02 09:05:51 opstest systemd[1]: apt-daily.service: Consumed 5.812s CPU time, 98.4M memory peak.
+Dec 02 09:09:30 opstest systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 02 09:09:30 opstest systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 02 09:09:30 opstest systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 02 09:12:40 opstest chronyd[1233]: Source 185.125.190.56 online
+Dec 02 09:12:40 opstest chronyd[1233]: Source 185.125.190.57 online
+Dec 02 09:12:46 opstest chronyd[1233]: Selected source 185.125.190.56 (ntp.ubuntu.com)
+Dec 02 09:12:46 opstest chronyd[1233]: System clock wrong by 3.874215 seconds
+Dec 02 09:12:46 opstest chronyd[1233]: System clock was stepped by 3.874215 seconds
+Dec 02 09:12:46 opstest kernel: Time jumped forward (clock was stepped)
+Dec 02 09:15:01 opstest CRON[21688]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 02 09:15:01 opstest CRON[21689]: (root) CMD (/usr/local/bin/disk-usage-check)
+Dec 02 09:15:01 opstest disk-usage-check[21690]: checking mount points: / /boot /var/lib/docker
+Dec 02 09:15:01 opstest disk-usage-check[21690]: OK: /boot is 31% full (612M of 1.9G used)
+Dec 02 09:15:01 opstest disk-usage-check[21690]: WARNING: / is 85% full (16.5G of 19.3G used, threshold 80%)
+Dec 02 09:15:01 opstest disk-usage-check[21690]: WARNING: /var/lib/docker is 82% full (41.1G of 50.0G used, threshold 80%)
+Dec 02 09:15:01 opstest CRON[21688]: pam_unix(cron:session): session closed for user root
+Dec 02 09:19:30 opstest systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 02 09:19:30 opstest systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 02 09:19:30 opstest systemd[1]: Finished sysstat-collect.service - system activity accounting tool.

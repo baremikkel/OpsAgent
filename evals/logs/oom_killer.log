@@ -1,0 +1,122 @@
+Dec 02 08:24:52 opstest kernel: kauditd_printk_skb: 6 callbacks suppressed
+Dec 02 08:24:52 opstest kernel: audit: type=1400 audit(1796196292.021:420): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=18759 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:24:52 opstest kernel: audit: type=1400 audit(1796196292.021:421): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=18759 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:24:52 opstest kernel: audit: type=1400 audit(1796196292.021:422): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=18759 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:24:52 opstest kernel: audit: type=1400 audit(1796196292.021:423): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=18759 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:24:52 opstest kernel: audit: type=1400 audit(1796196292.021:424): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=18759 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:24:52 opstest kernel: audit: type=1400 audit(1796196292.021:425): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=18759 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:25:58 opstest kernel: audit: type=1400 audit(1796196358.703:426): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=19168 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:25:58 opstest kernel: audit: type=1400 audit(1796196358.703:427): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=19168 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:25:58 opstest kernel: audit: type=1400 audit(1796196358.703:428): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=19168 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:25:58 opstest kernel: audit: type=1400 audit(1796196358.703:429): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=19168 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:25:58 opstest kernel: audit: type=1400 audit(1796196358.703:430): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=19168 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:25:58 opstest kernel: audit: type=1400 audit(1796196358.703:431): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=19168 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:02 opstest kernel: audit: type=1400 audit(1796196602.132:432): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=19316 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:02 opstest kernel: audit: type=1400 audit(1796196602.132:433): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=19316 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:02 opstest kernel: audit: type=1400 audit(1796196602.132:434): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=19316 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:02 opstest kernel: audit: type=1400 audit(1796196602.132:435): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=19316 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:02 opstest kernel: audit: type=1400 audit(1796196602.132:436): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=19316 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:02 opstest kernel: audit: type=1400 audit(1796196602.132:437): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=19316 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 08:30:25 opstest kernel: python3 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+Dec 02 08:30:25 opstest kernel: CPU: 0 UID: 1000 PID: 19631 Comm: python3 Not tainted 7.0.0-43-generic #43-Ubuntu PREEMPT(lazy) 
+Dec 02 08:30:25 opstest kernel: Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS edk2-stable202408-prebuilt.qemu.org 08/13/2024
+Dec 02 08:30:25 opstest kernel: Call Trace:
+Dec 02 08:30:25 opstest kernel:  <TASK>
+Dec 02 08:30:25 opstest kernel:  show_stack+0x49/0x60
+Dec 02 08:30:25 opstest kernel:  dump_stack_lvl+0x5f/0x90
+Dec 02 08:30:25 opstest kernel:  dump_stack+0x10/0x18
+Dec 02 08:30:25 opstest kernel:  dump_header+0x48/0x1c7
+Dec 02 08:30:25 opstest kernel:  oom_kill_process.cold+0x8/0xac
+Dec 02 08:30:25 opstest kernel:  out_of_memory+0xff/0x2b0
+Dec 02 08:30:25 opstest kernel:  __alloc_pages_may_oom+0x10a/0x1d0
+Dec 02 08:30:25 opstest kernel:  __alloc_pages_slowpath.constprop.0+0x413/0x9f0
+Dec 02 08:30:25 opstest kernel:  __alloc_frozen_pages_noprof+0x327/0x360
+Dec 02 08:30:25 opstest kernel:  alloc_pages_mpol+0x88/0x1b0
+Dec 02 08:30:25 opstest kernel:  vma_alloc_folio_noprof+0x6b/0xe0
+Dec 02 08:30:25 opstest kernel:  alloc_anon_folio+0x1f2/0x4b0
+Dec 02 08:30:25 opstest kernel:  do_anonymous_page+0x14a/0x4d0
+Dec 02 08:30:25 opstest kernel:  ? __pte_offset_map+0x1c/0x130
+Dec 02 08:30:25 opstest kernel:  handle_pte_fault+0x1cb/0x1f0
+Dec 02 08:30:25 opstest kernel:  ? pick_next_task_fair+0x1eb/0x270
+Dec 02 08:30:25 opstest kernel:  __handle_mm_fault+0x493/0x720
+Dec 02 08:30:25 opstest kernel:  handle_mm_fault+0xee/0x2e0
+Dec 02 08:30:25 opstest kernel:  do_user_addr_fault+0x2ee/0x830
+Dec 02 08:30:25 opstest kernel:  exc_page_fault+0x83/0x1e0
+Dec 02 08:30:25 opstest kernel:  asm_exc_page_fault+0x27/0x30
+Dec 02 08:30:25 opstest kernel: RIP: 0033:0x72e27519859e
+Dec 02 08:30:25 opstest kernel: Code: 88 77 01 40 88 74 17 ff c3 0f 1f 00 c5 fe 7f 07 48 8d 54 17 80 48 83 cf 1f 48 ff c7 c5 fd e7 07 c5 fd e7 47 20 c5 fd e7 47 40 <c5> fd e7 47 60 48 83 ef 80 48 39 d7 72 e4 0f ae f8 c5 fe 7f 02 c5
+Dec 02 08:30:25 opstest kernel: RSP: 002b:00007ffceb7f8b78 EFLAGS: 00010283
+Dec 02 08:30:25 opstest kernel: RAX: 000072e245c8f010 RBX: 000072e274b5cdf0 RCX: 000072e275212180
+Dec 02 08:30:25 opstest kernel: RDX: 000072e248e8ef90 RSI: 0000000000000000 RDI: 000072e2469c2fa0
+Dec 02 08:30:25 opstest kernel: RBP: 00007ffceb7f8c60 R08: 0000000000b2a6e0 R09: 0000000000000000
+Dec 02 08:30:25 opstest kernel: R10: 0000000000000022 R11: 0000000000000246 R12: 0000000000a96900
+Dec 02 08:30:25 opstest kernel: R13: 0000000000000000 R14: 000072e274b5cdf0 R15: 000072e274b4ab80
+Dec 02 08:30:25 opstest kernel:  </TASK>
+Dec 02 08:30:25 opstest kernel: Mem-Info:
+Dec 02 08:30:25 opstest kernel: active_anon:15485 inactive_anon:185645 isolated_anon:0
+                                 active_file:324 inactive_file:405 isolated_file:0
+                                 unevictable:3403 dirty:8 writeback:0
+                                 slab_reclaimable:4343 slab_unreclaimable:12046
+                                 mapped:1954 shmem:1259 pagetables:1239
+                                 sec_pagetables:0 bounce:0
+                                 kernel_misc_reclaimable:0
+                                 free:13538 free_pcp:62 free_cma:0
+Dec 02 08:30:25 opstest kernel: Node 0 active_anon:61940kB inactive_anon:742580kB active_file:1296kB inactive_file:1620kB unevictable:13612kB isolated(anon):0kB isolated(file):0kB mapped:7816kB dirty:32kB writeback:0kB shmem:5036kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB kernel_stack:2240kB pagetables:4956kB sec_pagetables:0kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+Dec 02 08:30:25 opstest kernel: Node 0 DMA free:4428kB boost:0kB min:712kB low:888kB high:1064kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:9672kB active_file:0kB inactive_file:128kB unevictable:0kB writepending:0kB zspages:0kB present:15004kB managed:14368kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+Dec 02 08:30:25 opstest kernel: lowmem_reserve[]: 0 936 936 936 936
+Dec 02 08:30:25 opstest kernel: Node 0 DMA32 free:49724kB boost:6144kB min:49788kB low:60696kB high:71604kB reserved_highatomic:0KB free_highatomic:0KB active_anon:61940kB inactive_anon:732908kB active_file:1296kB inactive_file:1620kB unevictable:13612kB writepending:32kB zspages:0kB present:1027180kB managed:958708kB mlocked:9612kB bounce:0kB free_pcp:248kB local_pcp:248kB free_cma:0kB
+Dec 02 08:30:25 opstest kernel: lowmem_reserve[]: 0 0 0 0 0
+Dec 02 08:30:25 opstest kernel: Node 0 DMA: 11*4kB (UE) 8*8kB (UME) 9*16kB (UME) 7*32kB (UME) 4*64kB (UE) 1*128kB (E) 4*256kB (UE) 3*512kB (UM) 1*1024kB (E) 0*2048kB 0*4096kB = 4444kB
+Dec 02 08:30:25 opstest kernel: Node 0 DMA32: 1632*4kB (UE) 887*8kB (UME) 518*16kB (UME) 255*32kB (UE) 117*64kB (UME) 53*128kB (UME) 15*256kB (ME) 1*512kB (M) 1*1024kB (M) 0*2048kB 0*4096kB = 49720kB
+Dec 02 08:30:25 opstest kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Dec 02 08:30:25 opstest kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+Dec 02 08:30:25 opstest kernel: 3851 total pagecache pages
+Dec 02 08:30:25 opstest kernel: 0 pages in swap cache
+Dec 02 08:30:25 opstest kernel: Free swap  = 0kB
+Dec 02 08:30:25 opstest kernel: Total swap = 0kB
+Dec 02 08:30:25 opstest kernel: 260546 pages RAM
+Dec 02 08:30:25 opstest kernel: 0 pages HighMem/MovableOnly
+Dec 02 08:30:25 opstest kernel: 17277 pages reserved
+Dec 02 08:30:25 opstest kernel: 0 pages cma reserved
+Dec 02 08:30:25 opstest kernel: 0 pages hwpoisoned
+Dec 02 08:30:25 opstest kernel: Memory cgroup min protection 0kB -- low protection 0kB
+Dec 02 08:30:25 opstest kernel: Tasks state (memory values in pages):
+Dec 02 08:30:25 opstest kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+Dec 02 08:30:25 opstest kernel: [   1156]   995  1156     2288      502      288      214         0    57344        0          -900 dbus-daemon
+Dec 02 08:30:25 opstest kernel: [   1165]     0  1165    11777     3957     3792      165         0   131072        0             0 networkd-dispat
+Dec 02 08:30:25 opstest kernel: [   1173]     0  1173     4660      402      341       61         0    81920        0             0 systemd-logind
+Dec 02 08:30:25 opstest kernel: [   1207]     0  1207     2133       98       50       48         0    53248        0             0 agetty
+Dec 02 08:30:25 opstest kernel: [   1217]     0  1217     2122      105       46       59         0    57344        0             0 agetty
+Dec 02 08:30:25 opstest kernel: [   1231]     0  1231    31620     3891     3652      239         0   159744        0             0 unattended-upgr
+Dec 02 08:30:25 opstest kernel: [   1348]  1000  1348     5432     1087      515      572         0    94208        0           100 systemd
+Dec 02 08:30:25 opstest kernel: [   1350]  1000  1350     5759      504      504        0         0    77824        0           100 (sd-pam)
+Dec 02 08:30:25 opstest kernel: [   2539]     0  2539     4601      630      511      119         0    86016        0             0 sshd-session
+Dec 02 08:30:25 opstest kernel: [   2640]  1000  2640     4676      601      583       18         0    81920        0             0 sshd-session
+Dec 02 08:30:25 opstest kernel: [   5781]     0  5781      722      466       31      435         0    45056        0             0 chronyd-starter
+Dec 02 08:30:25 opstest kernel: [   5782]     0  5782     1867      672       62      610         0    53248        0             0 cron
+Dec 02 08:30:25 opstest kernel: [   5785]     0  5785    53555     2435      557     1878         0    77824        0         -1000 multipathd
+Dec 02 08:30:25 opstest kernel: [   5815]     0  5815    12666     1001      327      672         2   110592        0          -250 systemd-journal
+Dec 02 08:30:25 opstest kernel: [   5822]   989  5822     5661     1305      638      667         0    86016        0             0 systemd-resolve
+Dec 02 08:30:25 opstest kernel: [   5824]     0  5824   135868     1595      627      968         0   159744        0             0 udisksd
+Dec 02 08:30:25 opstest kernel: [   5835]     0  5835     2686      824      293      531         0    65536        0         -1000 sshd
+Dec 02 08:30:25 opstest kernel: [   5839]     0  5839     9508     1477      692      785         0    98304        0         -1000 systemd-udevd
+Dec 02 08:30:25 opstest kernel: [   5854]   988  5854     5106      903      203      700         0    73728        0             0 chronyd
+Dec 02 08:30:25 opstest kernel: [   5857]   988  5857     3024      509      163      346         0    65536        0             0 chronyd
+Dec 02 08:30:25 opstest kernel: [   5895]   998  5895     5369     1298      389      909         0    90112        0             0 systemd-network
+Dec 02 08:30:25 opstest kernel: [   6272]   983  6272    76613     1101      206      895         0   102400        0             0 polkitd
+Dec 02 08:30:25 opstest kernel: [   6286]     0  6286    97903     1422      562      860         0   126976        0             0 ModemManager
+Dec 02 08:30:25 opstest kernel: [  18050]   100 18050    55138     1026      211      815         0    86016        0             0 rsyslogd
+Dec 02 08:30:25 opstest kernel: [  19155]     0 19155    85793     1634      764      870         0   167936        0             0 packagekitd
+Dec 02 08:30:25 opstest kernel: [  19568]     0 19568     4600     1294      510      784         0    73728        0             0 sshd-session
+Dec 02 08:30:25 opstest kernel: [  19617]  1000 19617     4674      967      581      386         0    73728        0             0 sshd-session
+Dec 02 08:30:25 opstest kernel: [  19618]  1000 19618     1986      533       66      467         0    57344        0             0 bash
+Dec 02 08:30:25 opstest kernel: [  19628]  1000 19628     3205     1003      189      814         0    69632        0             0 sudo
+Dec 02 08:30:25 opstest kernel: [  19630]     0 19630     4149      854      263      591         0    77824        0             0 systemd-run
+Dec 02 08:30:25 opstest kernel: [  19631]  1000 19631   196778   183950   183361      589         0  1540096        0             0 python3
+Dec 02 08:30:25 opstest kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/memhog.service,task=python3,pid=19631,uid=1000
+Dec 02 08:30:25 opstest kernel: Out of memory: Killed process 19631 (python3) total-vm:787112kB, anon-rss:733444kB, file-rss:2356kB, shmem-rss:0kB, UID:1000 pgtables:1504kB oom_score_adj:0
+Dec 02 08:30:24 opstest systemd[1]: Started memhog.service - [systemd-run] /usr/bin/python3 /tmp/eat.py.
+Dec 02 08:30:25 opstest systemd[1]: memhog.service: The kernel OOM killer killed some processes in this unit.
+Dec 02 08:30:25 opstest systemd[1]: memhog.service: Main process exited, code=killed, status=9/KILL
+Dec 02 08:30:25 opstest systemd[1]: memhog.service: Failed with result 'oom-kill'.
+Dec 02 08:30:25 opstest systemd[1]: memhog.service: Consumed 737ms CPU time over 934ms wall clock time, 717.8M memory peak.

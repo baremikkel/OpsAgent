@@ -1,0 +1,13 @@
+Dec 02 08:25:56 opstest systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 02 08:25:56 opstest systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 02 08:30:06 opstest systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+Dec 02 08:30:06 opstest systemd[1]: nginx.service: Deactivated successfully.
+Dec 02 08:30:06 opstest systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+Dec 02 08:30:06 opstest systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 02 08:30:06 opstest nginx[19423]: 2026/12/02 08:30:06 [emerg] 19423#19423: invalid parameter "listen" in /etc/nginx/sites-enabled/default:23
+Dec 02 08:30:06 opstest nginx[19423]: nginx: configuration file /etc/nginx/nginx.conf test failed
+Dec 02 08:30:06 opstest systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+Dec 02 08:30:06 opstest systemd[1]: nginx.service: Failed with result 'exit-code'.
+Dec 02 08:30:06 opstest systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.
+2026/12/02 08:30:49 [emerg] 19834#19834: invalid parameter "listen" in /etc/nginx/sites-enabled/default:23
+nginx: configuration file /etc/nginx/nginx.conf test failed

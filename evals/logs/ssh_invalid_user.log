@@ -1,0 +1,26 @@
+Dec 02 08:24:51 opstest sshd-session[18739]: Accepted publickey for ubuntu from 10.97.0.1 port 49524 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:24:51 opstest sshd-session[18739]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:01 opstest sshd-session[19296]: Accepted publickey for ubuntu from 10.97.0.1 port 56960 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:01 opstest sshd-session[19296]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:02 opstest sshd-session[19296]: pam_unix(sshd:session): session closed for user ubuntu
+Dec 02 08:30:06 opstest sshd-session[19361]: Accepted publickey for ubuntu from 10.97.0.1 port 56976 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:06 opstest sshd-session[19361]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:12 opstest sshd-session[19427]: Invalid user admin from 10.97.0.1 port 37280
+Dec 02 08:30:12 opstest sshd-session[19427]: Connection closed by invalid user admin 10.97.0.1 port 37280 [preauth]
+Dec 02 08:30:12 opstest sshd-session[19429]: Connection closed by authenticating user root 10.97.0.1 port 37296 [preauth]
+Dec 02 08:30:12 opstest sshd-session[19431]: Invalid user deploy from 10.97.0.1 port 37304
+Dec 02 08:30:12 opstest sshd-session[19431]: Connection closed by invalid user deploy 10.97.0.1 port 37304 [preauth]
+Dec 02 08:30:12 opstest sshd-session[19433]: Invalid user oracle from 10.97.0.1 port 37312
+Dec 02 08:30:12 opstest sshd-session[19433]: Connection closed by invalid user oracle 10.97.0.1 port 37312 [preauth]
+Dec 02 08:30:12 opstest sshd-session[19435]: Accepted publickey for ubuntu from 10.97.0.1 port 37314 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:12 opstest sshd-session[19435]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:12 opstest sshd-session[19435]: pam_unix(sshd:session): session closed for user ubuntu
+Dec 02 08:30:18 opstest sshd-session[19491]: Accepted publickey for ubuntu from 10.97.0.1 port 37328 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:18 opstest sshd-session[19491]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:19 opstest sshd-session[19491]: pam_unix(sshd:session): session closed for user ubuntu
+Dec 02 08:30:24 opstest sshd-session[19568]: Accepted publickey for ubuntu from 10.97.0.1 port 43626 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:24 opstest sshd-session[19568]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:29 opstest sshd-session[19639]: Accepted publickey for ubuntu from 10.97.0.1 port 43636 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:29 opstest sshd-session[19639]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Dec 02 08:30:49 opstest sshd-session[19777]: Accepted publickey for ubuntu from 10.97.0.1 port 43042 ssh2: RSA SHA256:0Qv2oYkgJInBva6zJo4WjFy6jnZOOnPRbC7PQFctxIs
+Dec 02 08:30:49 opstest sshd-session[19777]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
