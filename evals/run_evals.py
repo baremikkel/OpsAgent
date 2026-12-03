@@ -12,7 +12,15 @@ from opsagent.schemas import LogAnalysis
 load_dotenv()
 
 AI_MODEL = os.getenv("OPSAGENT_MODEL")
-
+# USD per million tokens pr 6/12-26
+PRICES = {
+    "claude-haiku-5-5": {
+        "input_tokens": 0.10,
+        "output_tokens": 0.50,
+        "cache_creation_input_tokens": 0.125,
+        "cache_read_input_tokens": 0.01,
+    },
+}
 # En log fejler på årsag, hvis andelen af fundne keywords er under denne grænse
 CAUSE_THRESHOLD = 0.5
 
@@ -71,16 +79,18 @@ def analyze_logs(logs_list: Path, expected_results: dict) -> list:
                 })
                 continue
             eval_result = eval_promt(analysis, expected)
+            usage_dict = usage.model_dump(include={
+                "input_tokens", "output_tokens",
+                "cache_creation_input_tokens", "cache_read_input_tokens",
+            })
             results.append({
                 "log_file": log_file.name,
                 "analysis": analysis.model_dump(),
                 "expected": expected,
                 "eval_result": eval_result,
                 "seconds": round(run_time, 2),
-                "usage": usage.model_dump(include={
-                    "input_tokens", "output_tokens",
-                    "cache_creation_input_tokens", "cache_read_input_tokens",
-                }),
+                "usage": usage_dict,
+                "cost_usd": cost_usd(usage_dict, AI_MODEL),
             })
         except ValidationError as ve:
             print(f"Validation error for {log_file.name}: {ve}")
@@ -145,6 +155,10 @@ def usage_total(results: list):
     total_usage["seconds"] = round(total_usage["seconds"], 2)
     return total_usage
 
+def cost_usd(usage: dict, model: str) -> float:
+    prices = PRICES[model]
+    return sum((usage.get(k) or 0) * price for k, price in prices.items()) / 1_000_000
+
 def save_results(scores: dict, failed: list, results: list, totals: dict) -> Path:
     """Saves a run to evals/results/<timestamp>.json."""
     results_dir = Path(__file__).parent / "results"
@@ -156,6 +170,8 @@ def save_results(scores: dict, failed: list, results: list, totals: dict) -> Pat
     return result_file
 
 if __name__ == "__main__":
+    if AI_MODEL not in PRICES:
+        raise ValueError(f"No pricing configured for model: {AI_MODEL}")
     logs_list = get_logs()
 
     expected_results = get_expected_results()
@@ -163,6 +179,7 @@ if __name__ == "__main__":
     scores = score_results(results)
     failed = failed_logs(results)
     totals = usage_total(results)
+    totals["cost_usd"] = cost_usd(totals, AI_MODEL)
     result_file = save_results(scores, failed, results, totals)
 
     print(json.dumps(scores, indent=2, ensure_ascii=False))

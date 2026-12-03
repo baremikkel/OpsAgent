@@ -9,22 +9,7 @@ from opsagent.schemas import LogAnalysis
 load_dotenv()
 
 AI_MODEL = os.getenv("OPSAGENT_MODEL")
-
-client = Anthropic()
-
-def analyze_log(log_message: str) -> tuple[LogAnalysis, Usage]:
-    MAX_ATTEMPTS = 3
-    messages = [{
-        "role": "user",
-        "content": f"<log>{log_message}</log>"
-    }]
-    for attempts in range(MAX_ATTEMPTS):
-        try:
-            with client.messages.stream(
-                model=AI_MODEL,
-                max_tokens=5000,
-                system="""
-                <Rollebeskrivelse>
+SYSTEM_PROMPT = """<Rollebeskrivelse>
                 Du er en erfaren dansk Linux-driftingeniør, der er ekspert i at analysere og forklare logfiler. 
                 Du vil modtage en logfil, som du skal analysere og forklare på en måde, der er let at forstå for en person uden teknisk baggrund.
                 Du returner en forklaring, der er kortfattet, klar og er skrevet på dansk.
@@ -43,7 +28,21 @@ def analyze_log(log_message: str) -> tuple[LogAnalysis, Usage]:
 
                 </Vurderingsinstruktioner>
                 
-                """,
+                """
+client = Anthropic()
+
+def analyze_log(log_message: str) -> tuple[LogAnalysis, Usage]:
+    MAX_ATTEMPTS = 3
+    messages = [{
+        "role": "user",
+        "content": f"<log>{log_message}</log>"
+    }]
+    for attempts in range(MAX_ATTEMPTS):
+        try:
+            with client.messages.stream(
+                model=AI_MODEL,
+                max_tokens=5000,
+                system=[{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
                 messages=messages,
                 output_format=LogAnalysis
             ) as stream:
