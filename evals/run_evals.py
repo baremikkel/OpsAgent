@@ -1,8 +1,8 @@
 from pathlib import Path
 
+from datetime import datetime
 from dotenv import load_dotenv
-from anthropic import Anthropic
-import os, subprocess, json, re
+import os, json
 from opsagent.explain_log import analyze_log
 
 from pydantic import ValidationError
@@ -12,7 +12,8 @@ load_dotenv()
 
 AI_MODEL = os.getenv("OPSAGENT_MODEL")
 
-client = Anthropic()
+# En log fejler på årsag, hvis andelen af fundne keywords er under denne grænse
+CAUSE_THRESHOLD = 0.5
 
 def normalize(service_name: str) -> str:
     """Normalizes the service name by removing the .service suffix and converting to lowercase."""
@@ -47,33 +48,98 @@ def get_expected_results() -> dict:
 def analyze_logs(logs_list: Path, expected_results: dict) -> list:
     """Analyzes logs and compares them to expected results."""
     results = []
-    for log_file in logs_list.iterdir():
-        if log_file.is_file() and log_file.suffix == ".log":
-            with open(log_file, "r") as lf:
-                log_message = lf.read()
-            try:
-                analysis = analyze_log(log_message)
-                expected = expected_results.get(log_file.name, {})
-                eval_result = eval_promt(analysis, expected)
+    for log_name, expected in expected_results.items():
+        log_file = logs_list / log_name
+        with open(log_file, "r") as lf:
+            log_message = lf.read()
+        try:
+            analysis = analyze_log(log_message)
+            if analysis is None:
                 results.append({
                     "log_file": log_file.name,
-                    "analysis": analysis.model_dump(),
-                    "expected": expected,
-                    "eval_result": eval_result
+                    "error": "Log analysis returned None",
+                    "eval_result": {
+                        "severity_match": 0,
+                        "service_match": 0,
+                        "cause_keyword_match": 0,
+                    },
                 })
-            except ValidationError as ve:
-                print(f"Validation error for {log_file.name}: {ve}")
-                results.append({
-                    "log_file": log_file.name,
-                    "error": str(ve)
-                })
+                continue
+            eval_result = eval_promt(analysis, expected)
+            results.append({
+                "log_file": log_file.name,
+                "analysis": analysis.model_dump(),
+                "expected": expected,
+                "eval_result": eval_result
+            })
+        except ValidationError as ve:
+            print(f"Validation error for {log_file.name}: {ve}")
+            results.append({
+                "log_file": log_file.name,
+                "error": str(ve),
+                "eval_result": {
+                    "severity_match": 0,
+                    "service_match": 0,
+                    "cause_keyword_match": 0,
+                },
+            })
     return results
 
+def score_results(results: list) -> dict:
+    """Scores the results based on the evaluation."""
+    total = len(results)
+    severity_matches = sum(r.get("eval_result", {}).get("severity_match", 0) for r in results)
+    service_matches = sum(r.get("eval_result", {}).get("service_match", 0) for r in results)
+    cause_keyword_matches = sum(
+        r.get("eval_result", {}).get("cause_keyword_match", 0)
+        for r in results
+    )
 
+    scores = {
+        "severity_accuracy": severity_matches / total if total else 0,
+        "service_accuracy": service_matches / total if total else 0,
+        "cause_keyword_accuracy": cause_keyword_matches / total if total else 0
+    }
+    scores["total_accuracy"] = sum(scores.values()) / len(scores)
+    return scores
+
+def failed_logs(results: list) -> list:
+    """Lists the logs that failed, and which fields they failed on."""
+    failed = []
+    for result in results:
+        evaluation = result["eval_result"]
+        fields = []
+        if not evaluation["severity_match"]:
+            fields.append("severity")
+        if not evaluation["service_match"]:
+            fields.append("service")
+        if evaluation["cause_keyword_match"] < CAUSE_THRESHOLD:
+            fields.append("cause")
+        if fields:
+            failed.append({"log_file": result["log_file"], "failed_fields": fields})
+    return failed
+
+def save_results(scores: dict, failed: list, results: list) -> Path:
+    """Saves a run to evals/results/<timestamp>.json."""
+    results_dir = Path(__file__).parent / "results"
+    results_dir.mkdir(exist_ok=True)
+    result_file = results_dir / f"{datetime.now():%Y-%m-%dT%H-%M-%S}.json"
+    run = {"model": AI_MODEL, "scores": scores, "failed": failed, "results": results}
+    with open(result_file, "w", encoding="utf-8") as jsn:
+        json.dump(run, jsn, indent=2, ensure_ascii=False)
+    return result_file
 
 if __name__ == "__main__":
     logs_list = get_logs()
 
     expected_results = get_expected_results()
     results = analyze_logs(logs_list, expected_results)
-    print(json.dumps(results, indent=2, ensure_ascii=False))
+    scores = score_results(results)
+    failed = failed_logs(results)
+    result_file = save_results(scores, failed, results)
+
+    print(json.dumps(scores, indent=2, ensure_ascii=False))
+    print(f"\nFejlede logs: {len(failed)}/{len(results)}")
+    for entry in failed:
+        print(f"  {entry['log_file']}: {', '.join(entry['failed_fields'])}")
+    print(f"\nGemt i {result_file}")
