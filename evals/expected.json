@@ -26,7 +26,7 @@
   "nginx_config_error.log": {
     "severity": "error",
     "service": "nginx",
-    "cause_keywords": ["syntax", "nginx.conf"],
+    "cause_keywords": ["invalid parameter", "nginx.conf"],
     "uncertain": false
   },
   "noise_one_error.log": {
@@ -64,5 +64,29 @@
     "service": "disk-usage-check",
     "cause_keywords": ["disk", "85%"],
     "uncertain": true
+  },
+  "nginx_port_in_use.log": {
+    "severity": "error",
+    "service": "nginx",
+    "cause_keywords": ["address already in use", "bind()"],
+    "uncertain": false
+  },
+  "ssh_brute_force.log": {
+    "severity": "warning",
+    "service": "ssh",
+    "cause_keywords": ["failed password", "authentication failures"],
+    "uncertain": true
+  },
+  "exec_bad_path.log": {
+    "severity": "error",
+    "service": "report-gen",
+    "cause_keywords": ["203/exec", "no such file"],
+    "uncertain": false
+  },
+  "permission_denied.log": {
+    "severity": "error",
+    "service": "inventory-sync",
+    "cause_keywords": ["permission denied", "inventory-sync.conf"],
+    "uncertain": false
   }
 }
