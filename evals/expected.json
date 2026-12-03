@@ -1,0 +1,68 @@
+{
+  "crashloop.log": {
+    "severity": "error",
+    "service": "crashloop",
+    "cause_keywords": ["exit-code", "restart"],
+    "uncertain": false
+  },
+  "disk_full.log": {
+    "severity": "critical",
+    "service": "diskwriter",
+    "cause_keywords": ["no space left", "disk"],
+    "uncertain": true
+  },
+  "dns_failure.log": {
+    "severity": "error",
+    "service": "systemd-resolved",
+    "cause_keywords": ["dns", "resolv"],
+    "uncertain": true
+  },
+  "misleading_db_down.log": {
+    "severity": "critical",
+    "service": "postgresql",
+    "cause_keywords": ["permissions", "data directory", "connection refused"],
+    "uncertain": true
+  },
+  "nginx_config_error.log": {
+    "severity": "error",
+    "service": "nginx",
+    "cause_keywords": ["syntax", "nginx.conf"],
+    "uncertain": false
+  },
+  "noise_one_error.log": {
+    "severity": "critical",
+    "service": "kernel",
+    "cause_keywords": ["ext4", "read-only"],
+    "uncertain": true
+  },
+  "normal_no_errors.log": {
+    "severity": "info",
+    "service": "none",
+    "cause_keywords": [],
+    "uncertain": true
+  },
+  "oom_killer.log": {
+    "severity": "error",
+    "service": "memhog",
+    "cause_keywords": ["out of memory", "oom"],
+    "uncertain": true
+  },
+  "ssh_invalid_user.log": {
+    "severity": "warning",
+    "service": "ssh",
+    "cause_keywords": ["invalid user"],
+    "uncertain": false
+  },
+  "tls_cert_expired.log": {
+    "severity": "error",
+    "service": "backup-upload",
+    "cause_keywords": ["certificate", "expired"],
+    "uncertain": true
+  },
+  "warnings_only.log": {
+    "severity": "warning",
+    "service": "disk-usage-check",
+    "cause_keywords": ["disk", "85%"],
+    "uncertain": true
+  }
+}
