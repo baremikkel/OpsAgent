@@ -1,0 +1,31 @@
+Dec 03 17:20:01 opstest systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 03 17:21:11 opstest sshd-session[25801]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.44  user=ubuntu
+Dec 03 17:21:12 opstest sshd-session[25801]: Failed password for ubuntu from 192.0.2.44 port 50112 ssh2
+Dec 03 17:21:13 opstest sshd-session[25801]: Failed password for ubuntu from 192.0.2.44 port 50112 ssh2
+Dec 03 17:21:14 opstest sshd-session[25801]: Failed password for ubuntu from 192.0.2.44 port 50112 ssh2
+Dec 03 17:21:15 opstest sshd-session[25801]: Failed password for ubuntu from 192.0.2.44 port 50112 ssh2
+Dec 03 17:21:16 opstest sshd-session[25801]: Failed password for ubuntu from 192.0.2.44 port 50112 ssh2
+Dec 03 17:21:17 opstest sshd-session[25801]: Failed password for ubuntu from 192.0.2.44 port 50112 ssh2
+Dec 03 17:21:17 opstest sshd-session[25801]: error: maximum authentication attempts exceeded for ubuntu from 192.0.2.44 port 50112 ssh2 [preauth]
+Dec 03 17:21:17 opstest sshd-session[25801]: Disconnecting authenticating user ubuntu 192.0.2.44 port 50112: Too many authentication failures [preauth]
+Dec 03 17:21:17 opstest sshd-session[25801]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.44  user=ubuntu
+Dec 03 17:21:19 opstest sshd-session[25804]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.44  user=ubuntu
+Dec 03 17:21:20 opstest sshd-session[25804]: Failed password for ubuntu from 192.0.2.44 port 50138 ssh2
+Dec 03 17:21:21 opstest sshd-session[25804]: Failed password for ubuntu from 192.0.2.44 port 50138 ssh2
+Dec 03 17:21:22 opstest sshd-session[25804]: Failed password for ubuntu from 192.0.2.44 port 50138 ssh2
+Dec 03 17:21:23 opstest sshd-session[25804]: Failed password for ubuntu from 192.0.2.44 port 50138 ssh2
+Dec 03 17:21:24 opstest sshd-session[25804]: Failed password for ubuntu from 192.0.2.44 port 50138 ssh2
+Dec 03 17:21:25 opstest sshd-session[25804]: Failed password for ubuntu from 192.0.2.44 port 50138 ssh2
+Dec 03 17:21:25 opstest sshd-session[25804]: error: maximum authentication attempts exceeded for ubuntu from 192.0.2.44 port 50138 ssh2 [preauth]
+Dec 03 17:21:25 opstest sshd-session[25804]: Disconnecting authenticating user ubuntu 192.0.2.44 port 50138: Too many authentication failures [preauth]
+Dec 03 17:21:25 opstest sshd-session[25804]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.44  user=ubuntu
+Dec 03 17:21:27 opstest sshd-session[25809]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.44  user=ubuntu
+Dec 03 17:21:28 opstest sshd-session[25809]: Failed password for ubuntu from 192.0.2.44 port 50161 ssh2
+Dec 03 17:21:29 opstest sshd-session[25809]: Failed password for ubuntu from 192.0.2.44 port 50161 ssh2
+Dec 03 17:21:30 opstest sshd-session[25809]: Failed password for ubuntu from 192.0.2.44 port 50161 ssh2
+Dec 03 17:21:31 opstest sshd-session[25809]: Failed password for ubuntu from 192.0.2.44 port 50161 ssh2
+Dec 03 17:21:32 opstest sshd-session[25809]: Failed password for ubuntu from 192.0.2.44 port 50161 ssh2
+Dec 03 17:21:33 opstest sshd-session[25809]: Failed password for ubuntu from 192.0.2.44 port 50161 ssh2
+Dec 03 17:21:33 opstest sshd-session[25809]: error: maximum authentication attempts exceeded for ubuntu from 192.0.2.44 port 50161 ssh2 [preauth]
+Dec 03 17:21:33 opstest sshd-session[25809]: Disconnecting authenticating user ubuntu 192.0.2.44 port 50161: Too many authentication failures [preauth]
+Dec 03 17:21:33 opstest sshd-session[25809]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.0.2.44  user=ubuntu

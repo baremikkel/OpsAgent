@@ -1,0 +1,14 @@
+Dec 03 17:14:00 opstest systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+Dec 03 17:14:00 opstest systemd[1]: nginx.service: Deactivated successfully.
+Dec 03 17:14:00 opstest systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+Dec 03 17:14:00 opstest systemd[1]: Started legacy-web.service - [systemd-run] /usr/bin/python3 -m http.server 80 --directory /var/empty.
+Dec 03 17:14:02 opstest systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 03 17:14:02 opstest nginx[25454]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Dec 03 17:14:02 opstest nginx[25454]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Dec 03 17:14:03 opstest nginx[25454]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Dec 03 17:14:03 opstest nginx[25454]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Dec 03 17:14:04 opstest nginx[25454]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+Dec 03 17:14:04 opstest nginx[25454]: nginx: [emerg] still could not bind()
+Dec 03 17:14:04 opstest systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+Dec 03 17:14:04 opstest systemd[1]: nginx.service: Failed with result 'exit-code'.
+Dec 03 17:14:04 opstest systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.

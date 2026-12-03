@@ -1,0 +1,4 @@
+Dec 03 17:14:13 opstest systemd[1]: Started inventory-sync.service - [systemd-run] /usr/bin/cat /etc/inventory-sync.conf.
+Dec 03 17:14:13 opstest cat[25591]: cat: /etc/inventory-sync.conf: Permission denied
+Dec 03 17:14:13 opstest systemd[1]: inventory-sync.service: Main process exited, code=exited, status=1/FAILURE
+Dec 03 17:14:13 opstest systemd[1]: inventory-sync.service: Failed with result 'exit-code'.
