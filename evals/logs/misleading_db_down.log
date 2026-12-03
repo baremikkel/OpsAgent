@@ -1,0 +1,50 @@
+Dec 02 06:25:03 opstest systemd[1]: Starting unattended-upgrades.service - Unattended Upgrades Shutdown...
+Dec 02 06:25:41 opstest systemd[1]: Stopping postgresql@16-main.service - PostgreSQL Cluster 16-main...
+Dec 02 06:25:41 opstest postgresql@16-main[24410]: 2026-12-02 06:25:41.212 UTC [1408] LOG:  received fast shutdown request
+Dec 02 06:25:41 opstest postgresql@16-main[24410]: 2026-12-02 06:25:41.219 UTC [1408] LOG:  database system is shut down
+Dec 02 06:25:42 opstest systemd[1]: postgresql@16-main.service: Deactivated successfully.
+Dec 02 06:25:42 opstest systemd[1]: Stopped postgresql@16-main.service - PostgreSQL Cluster 16-main.
+Dec 02 06:25:44 opstest systemd[1]: Starting postgresql@16-main.service - PostgreSQL Cluster 16-main...
+Dec 02 06:25:44 opstest postgresql@16-main[24502]: Error: /usr/lib/postgresql/16/bin/pg_ctl /usr/lib/postgresql/16/bin/pg_ctl start -D /var/lib/postgresql/16/main -l /var/log/postgresql/postgresql-16-main.log -s -o  -c config_file="/etc/postgresql/16/main/postgresql.conf"  exited with status 1:
+Dec 02 06:25:44 opstest postgresql@16-main[24502]: 2026-12-02 06:25:44.601 UTC [24507] FATAL:  data directory "/var/lib/postgresql/16/main" has invalid permissions
+Dec 02 06:25:44 opstest postgresql@16-main[24502]: 2026-12-02 06:25:44.601 UTC [24507] DETAIL:  Permissions should be u=rwx (0700) or u=rwx,g=rx (0750).
+Dec 02 06:25:44 opstest postgresql@16-main[24502]: pg_ctl: could not start server
+Dec 02 06:25:44 opstest systemd[1]: postgresql@16-main.service: Can't open PID file /run/postgresql/16-main.pid (yet?) after start: No such file or directory
+Dec 02 06:25:44 opstest systemd[1]: postgresql@16-main.service: Failed with result 'protocol'.
+Dec 02 06:25:44 opstest systemd[1]: Failed to start postgresql@16-main.service - PostgreSQL Cluster 16-main.
+Dec 02 06:25:45 opstest systemd[1]: unattended-upgrades.service: Deactivated successfully.
+Dec 02 06:30:00 opstest systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 02 06:30:00 opstest systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 02 06:30:00 opstest systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 02 06:58:12 opstest orders-api[1532]: [2026-12-02 06:58:12 +0000] [1544] [INFO] GET /health 200
+Dec 02 06:58:19 opstest orders-api[1532]: [2026-12-02 06:58:19 +0000] [1544] [ERROR] Exception on /api/orders [GET]
+Dec 02 06:58:19 opstest orders-api[1532]: Traceback (most recent call last):
+Dec 02 06:58:19 opstest orders-api[1532]:   File "/opt/orders-api/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 146, in __init__
+Dec 02 06:58:19 opstest orders-api[1532]:     self._dbapi_connection = engine.raw_connection()
+Dec 02 06:58:19 opstest orders-api[1532]:   File "/opt/orders-api/.venv/lib/python3.12/site-packages/psycopg/connection.py", line 119, in connect
+Dec 02 06:58:19 opstest orders-api[1532]:     raise last_ex.with_traceback(None)
+Dec 02 06:58:19 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:58:19 opstest orders-api[1532]:         Is the server running on that host and accepting TCP/IP connections?
+Dec 02 06:58:19 opstest orders-api[1532]: [2026-12-02 06:58:19 +0000] [1544] [INFO] GET /api/orders 500
+Dec 02 06:58:24 opstest orders-api[1532]: [2026-12-02 06:58:24 +0000] [1545] [ERROR] Exception on /api/orders/1182 [GET]
+Dec 02 06:58:24 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:58:24 opstest orders-api[1532]: [2026-12-02 06:58:24 +0000] [1545] [INFO] GET /api/orders/1182 500
+Dec 02 06:58:31 opstest orders-api[1532]: [2026-12-02 06:58:31 +0000] [1544] [ERROR] Exception on /api/orders [POST]
+Dec 02 06:58:31 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:58:31 opstest orders-api[1532]: [2026-12-02 06:58:31 +0000] [1544] [INFO] POST /api/orders 500
+Dec 02 06:58:42 opstest orders-api[1532]: [2026-12-02 06:58:42 +0000] [1545] [INFO] GET /health 200
+Dec 02 06:58:47 opstest orders-api[1532]: [2026-12-02 06:58:47 +0000] [1546] [ERROR] Exception on /api/orders [GET]
+Dec 02 06:58:47 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:58:47 opstest orders-api[1532]: [2026-12-02 06:58:47 +0000] [1546] [INFO] GET /api/orders 500
+Dec 02 06:59:02 opstest orders-api[1532]: [2026-12-02 06:59:02 +0000] [1544] [ERROR] Exception on /api/customers/77/orders [GET]
+Dec 02 06:59:02 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:59:02 opstest orders-api[1532]: [2026-12-02 06:59:02 +0000] [1544] [INFO] GET /api/customers/77/orders 500
+Dec 02 06:59:05 opstest orders-api[1532]: [2026-12-02 06:59:05 +0000] [1532] [WARNING] Worker (pid:1545) timed out waiting for database pool, restarting
+Dec 02 06:59:05 opstest orders-api[1532]: [2026-12-02 06:59:05 +0000] [1532] [INFO] Booting worker with pid: 1561
+Dec 02 06:59:12 opstest orders-api[1532]: [2026-12-02 06:59:12 +0000] [1561] [INFO] GET /health 200
+Dec 02 06:59:18 opstest orders-api[1532]: [2026-12-02 06:59:18 +0000] [1546] [ERROR] Exception on /api/orders [GET]
+Dec 02 06:59:18 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:59:18 opstest orders-api[1532]: [2026-12-02 06:59:18 +0000] [1546] [INFO] GET /api/orders 500
+Dec 02 06:59:30 opstest orders-api[1532]: [2026-12-02 06:59:30 +0000] [1561] [ERROR] Exception on /api/orders [POST]
+Dec 02 06:59:30 opstest orders-api[1532]: psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+Dec 02 06:59:30 opstest orders-api[1532]: [2026-12-02 06:59:30 +0000] [1561] [INFO] POST /api/orders 500

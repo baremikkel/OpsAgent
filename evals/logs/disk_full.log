@@ -1,0 +1,3 @@
+Dec 02 08:30:18 opstest systemd[1]: Started diskwriter.service - [systemd-run] /usr/bin/bash -c "dd if=/dev/zero of=/var/tmp/writer.dat bs=1M count=500; echo test >> /var/log/app.log".
+Dec 02 08:30:18 opstest bash[19556]: dd: IO error: No space left on device
+Dec 02 08:30:18 opstest systemd[1]: diskwriter.service: Deactivated successfully.

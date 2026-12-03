@@ -1,0 +1,24 @@
+Dec 02 09:14:36 opstest systemd[1]: Started backup-upload.service - [systemd-run] /usr/bin/curl -sS --cacert /etc/ssl/certs/backup-ca.crt --resolve opstest.local:8443:127.0.0.1 -X PUT --data-binary @/etc/hostname https://opstest.local:8443/upload/db-backup.sql.gz.
+Dec 02 09:14:37 opstest curl[20731]: curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)
+Dec 02 09:14:37 opstest curl[20731]: More details here: https://curl.se/docs/sslcerts.html
+Dec 02 09:14:37 opstest curl[20731]: curl failed to verify the legitimacy of the server and therefore could not
+Dec 02 09:14:37 opstest curl[20731]: establish a secure connection to it. To learn more about this situation and
+Dec 02 09:14:37 opstest curl[20731]: how to fix it, please visit the webpage mentioned above.
+Dec 02 09:14:37 opstest systemd[1]: backup-upload.service: Main process exited, code=exited, status=60/n/a
+Dec 02 09:14:37 opstest systemd[1]: backup-upload.service: Failed with result 'exit-code'.
+Dec 02 09:14:39 opstest systemd[1]: Started backup-upload.service - [systemd-run] /usr/bin/curl -sS --cacert /etc/ssl/certs/backup-ca.crt --resolve opstest.local:8443:127.0.0.1 -X PUT --data-binary @/etc/hostname https://opstest.local:8443/upload/db-backup.sql.gz.
+Dec 02 09:14:39 opstest curl[20740]: curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)
+Dec 02 09:14:39 opstest curl[20740]: More details here: https://curl.se/docs/sslcerts.html
+Dec 02 09:14:39 opstest curl[20740]: curl failed to verify the legitimacy of the server and therefore could not
+Dec 02 09:14:39 opstest curl[20740]: establish a secure connection to it. To learn more about this situation and
+Dec 02 09:14:39 opstest curl[20740]: how to fix it, please visit the webpage mentioned above.
+Dec 02 09:14:39 opstest systemd[1]: backup-upload.service: Main process exited, code=exited, status=60/n/a
+Dec 02 09:14:39 opstest systemd[1]: backup-upload.service: Failed with result 'exit-code'.
+Dec 02 09:14:41 opstest systemd[1]: Started backup-upload.service - [systemd-run] /usr/bin/curl -sS --cacert /etc/ssl/certs/backup-ca.crt --resolve opstest.local:8443:127.0.0.1 -X PUT --data-binary @/etc/hostname https://opstest.local:8443/upload/db-backup.sql.gz.
+Dec 02 09:14:41 opstest curl[20749]: curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)
+Dec 02 09:14:41 opstest curl[20749]: More details here: https://curl.se/docs/sslcerts.html
+Dec 02 09:14:41 opstest curl[20749]: curl failed to verify the legitimacy of the server and therefore could not
+Dec 02 09:14:41 opstest curl[20749]: establish a secure connection to it. To learn more about this situation and
+Dec 02 09:14:41 opstest curl[20749]: how to fix it, please visit the webpage mentioned above.
+Dec 02 09:14:41 opstest systemd[1]: backup-upload.service: Main process exited, code=exited, status=60/n/a
+Dec 02 09:14:41 opstest systemd[1]: backup-upload.service: Failed with result 'exit-code'.

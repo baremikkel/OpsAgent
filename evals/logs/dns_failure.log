@@ -1,0 +1,48 @@
+Dec 02 09:17:00 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:17:02 opstest apt-get[20951]: Err:2 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Dec 02 09:17:02 opstest apt-get[20951]:   Temporary failure resolving 'security.ubuntu.com'
+Dec 02 09:17:10 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:17:15 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:17:25 opstest apt-get[20951]: Ign:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Dec 02 09:17:25 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:17:30 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:17:50 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:17:55 opstest apt-get[20951]: Ign:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Dec 02 09:17:55 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:18:25 opstest apt-get[20951]: Ign:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Dec 02 09:18:26 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:18:31 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:18:55 opstest apt-get[20951]: Ign:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Dec 02 09:19:02 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:19:07 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:19:17 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:19:23 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:19:25 opstest apt-get[20951]: Ign:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Dec 02 09:19:53 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:19:55 opstest apt-get[20951]: Err:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Dec 02 09:19:55 opstest apt-get[20951]:   Temporary failure resolving 'archive.ubuntu.com'
+Dec 02 09:19:59 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:20:09 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:20:14 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:20:25 opstest apt-get[20951]: Err:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Dec 02 09:20:25 opstest apt-get[20951]:   Temporary failure resolving 'archive.ubuntu.com'
+Dec 02 09:20:34 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:20:40 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:20:55 opstest apt-get[20951]: Err:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Dec 02 09:20:55 opstest apt-get[20951]:   Temporary failure resolving 'archive.ubuntu.com'
+Dec 02 09:20:56 opstest apt-get[20951]: Reading package lists...
+Dec 02 09:20:56 opstest apt-get[20951]: W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/resolute/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+Dec 02 09:20:56 opstest apt-get[20951]: W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/resolute-updates/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+Dec 02 09:20:56 opstest apt-get[20951]: W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/resolute-backports/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+Dec 02 09:20:56 opstest apt-get[20951]: W: Failed to fetch http://security.ubuntu.com/ubuntu/dists/resolute-security/InRelease  Temporary failure resolving 'security.ubuntu.com'
+Dec 02 09:20:56 opstest apt-get[20951]: W: Some index files failed to download. They have been ignored, or old ones used instead.
+Dec 02 09:20:56 opstest systemd[1]: apt-refresh.service: Deactivated successfully.
+Dec 02 09:20:56 opstest systemd[1]: apt-refresh.service: Consumed 1.168s CPU time over 6min 1.401s wall clock time, 331.6M memory peak.
+Dec 02 09:20:56 opstest systemd[1]: Started metrics-push.service - [systemd-run] /usr/bin/curl -sS --max-time 20 https://metrics.example.com/api/v1/push.
+Dec 02 09:21:00 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:21:05 opstest systemd-resolved[5822]: Using degraded feature set TCP instead of UDP for DNS server 192.0.2.53.
+Dec 02 09:21:15 opstest systemd-resolved[5822]: Using degraded feature set UDP instead of TCP for DNS server 192.0.2.53.
+Dec 02 09:21:16 opstest curl[21580]: curl: (28) Resolving timed out after 20001 milliseconds
+Dec 02 09:21:16 opstest systemd[1]: metrics-push.service: Main process exited, code=exited, status=28/n/a
+Dec 02 09:21:16 opstest systemd[1]: metrics-push.service: Failed with result 'exit-code'.
+Dec 02 09:21:16 opstest systemd-resolved[5822]: Flushed all caches.

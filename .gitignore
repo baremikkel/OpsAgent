@@ -16,7 +16,7 @@ build/
 chroma/
 *.sqlite
 *.sqlite3
-logs/
+/logs/
 
 # Konfiguration per maskine
 config.local.toml

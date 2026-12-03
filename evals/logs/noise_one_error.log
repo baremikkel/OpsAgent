@@ -1,0 +1,203 @@
+Dec 02 07:10:57 opstest kernel: audit: type=1400 audit(1796191857.894:284): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=5552 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:10:57 opstest kernel: audit: type=1400 audit(1796191857.894:285): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=5552 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:10:57 opstest systemd[1]: systemd 259.9-0ubuntu0.1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+Dec 02 07:10:57 opstest systemd[1]: Detected virtualization kvm.
+Dec 02 07:10:57 opstest systemd[1]: Detected architecture x86-64.
+Dec 02 07:10:58 opstest systemd[1]: bpf-restrict-fs: LSM BPF program attached
+Dec 02 07:10:58 opstest systemd[1]: /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+Dec 02 07:10:58 opstest systemd[1]: /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+Dec 02 07:11:00 opstest kernel: audit: type=1400 audit(1796191860.383:286): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=5748 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:00 opstest kernel: audit: type=1400 audit(1796191860.383:287): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=5748 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:00 opstest systemd[1]: Stopping chrony.service - chrony, an NTP client/server...
+Dec 02 07:11:00 opstest chronyd[1233]: chronyd exiting
+Dec 02 07:11:00 opstest systemd[1]: Stopping cron.service - Regular background program processing daemon...
+Dec 02 07:11:00 opstest systemd[1]: cron.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped cron.service - Regular background program processing daemon.
+Dec 02 07:11:00 opstest systemd[1]: chrony.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped chrony.service - chrony, an NTP client/server.
+Dec 02 07:11:00 opstest multipathd[606]: multipathd: shut down
+Dec 02 07:11:00 opstest systemd[1]: Stopping multipathd.service - Device-Mapper Multipath Device Controller...
+Dec 02 07:11:00 opstest systemd[1]: Starting chrony.service - chrony, an NTP client/server...
+Dec 02 07:11:00 opstest systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 02 07:11:00 opstest fwupd[3759]: 06:11:00.702 FuMain               Received SIGTERM
+Dec 02 07:11:00 opstest systemd[1]: Stopping fwupd.service - Firmware update daemon...
+Dec 02 07:11:00 opstest systemd[1]: Stopping packagekit.service - PackageKit Daemon...
+Dec 02 07:11:00 opstest systemd[1]: Stopping ModemManager.service - Modem Manager...
+Dec 02 07:11:00 opstest ModemManager[1270]: <msg> caught signal, shutting down...
+Dec 02 07:11:00 opstest systemd[1]: multipathd.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped multipathd.service - Device-Mapper Multipath Device Controller.
+Dec 02 07:11:00 opstest systemd[1]: packagekit.service: Deactivated successfully.
+Dec 02 07:11:00 opstest ModemManager[1270]: <msg> ModemManager is shut down
+Dec 02 07:11:00 opstest systemd[1]: Stopped packagekit.service - PackageKit Daemon.
+Dec 02 07:11:00 opstest systemd[1]: modprobe@dm_multipath.service - Load Kernel Module dm_multipath skipped, unmet condition check ConditionKernelModuleLoaded=!dm_multipath
+Dec 02 07:11:00 opstest systemd[1]: Starting multipathd.service - Device-Mapper Multipath Device Controller...
+Dec 02 07:11:00 opstest rsyslogd[3545]: [origin software="rsyslogd" swVersion="8.2512.0" x-pid="3545" x-info="https://www.rsyslog.com"] exiting on signal 15.
+Dec 02 07:11:00 opstest systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 02 07:11:00 opstest systemd[1]: Stopping rsyslog.service - System Logging Service...
+Dec 02 07:11:00 opstest multipathd[5785]: multipathd v0.14.3: start up
+Dec 02 07:11:00 opstest multipathd[5785]: reconfigure: setting up paths and maps
+Dec 02 07:11:00 opstest systemd[1]: Started multipathd.service - Device-Mapper Multipath Device Controller.
+Dec 02 07:11:00 opstest systemd[1]: Stopping ssh.service - OpenBSD Secure Shell server...
+Dec 02 07:11:00 opstest sshd[3760]: Received signal 15; terminating.
+Dec 02 07:11:00 opstest systemd[1]: rsyslog.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped rsyslog.service - System Logging Service.
+Dec 02 07:11:00 opstest systemd[1]: ModemManager.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped ModemManager.service - Modem Manager.
+Dec 02 07:11:00 opstest systemd[1]: ssh.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+Dec 02 07:11:00 opstest (cron)[5782]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 02 07:11:00 opstest systemd[1]: fwupd.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped fwupd.service - Firmware update daemon.
+Dec 02 07:11:00 opstest systemd-journald[586]: Journal stopped
+Dec 02 07:11:00 opstest systemd-journald[586]: Received SIGTERM from PID 1 (systemd).
+Dec 02 07:11:00 opstest systemd[1]: Stopping systemd-journald.service - Journal Service...
+Dec 02 07:11:00 opstest systemd[1]: Starting modprobe@sd_mod.service - Load Kernel Module sd_mod...
+Dec 02 07:11:00 opstest systemd[1]: Stopping polkit.service - Authorization Manager...
+Dec 02 07:11:00 opstest systemd[1]: Starting rsyslog.service - System Logging Service...
+Dec 02 07:11:00 opstest systemd[1]: sshd-keygen.service - Generate sshd host keys on first boot skipped, unmet condition check ConditionFirstBoot=yes
+Dec 02 07:11:00 opstest systemd[1]: Starting ssh.service - OpenBSD Secure Shell server...
+Dec 02 07:11:00 opstest systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+Dec 02 07:11:00 opstest systemd[1]: Stopping systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+Dec 02 07:11:00 opstest systemd[1]: systemd-networkd-wait-online.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped systemd-networkd-wait-online.service - Wait for Network to be Online.
+Dec 02 07:11:00 opstest systemd[1]: Stopping systemd-networkd-wait-online.service - Wait for Network to be Online...
+Dec 02 07:11:00 opstest systemd[1]: Stopping systemd-resolved.service - Network Name Resolution...
+Dec 02 07:11:00 opstest systemd[1]: Stopping udisks2.service - Disk Manager...
+Dec 02 07:11:00 opstest systemd[1]: polkit.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped polkit.service - Authorization Manager.
+Dec 02 07:11:00 opstest systemd[1]: systemd-journald.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped systemd-journald.service - Journal Service.
+Dec 02 07:11:00 opstest systemd[1]: Starting systemd-journald.service - Journal Service...
+Dec 02 07:11:00 opstest systemd[1]: Starting polkit.service - Authorization Manager...
+Dec 02 07:11:00 opstest systemd[1]: systemd-resolved.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped systemd-resolved.service - Network Name Resolution.
+Dec 02 07:11:00 opstest systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+Dec 02 07:11:00 opstest systemd[1]: udisks2.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped udisks2.service - Disk Manager.
+Dec 02 07:11:00 opstest systemd[1]: Starting udisks2.service - Disk Manager...
+Dec 02 07:11:00 opstest systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Finished modprobe@sd_mod.service - Load Kernel Module sd_mod.
+Dec 02 07:11:00 opstest systemd[1]: Starting fwupd.service - Firmware update daemon...
+Dec 02 07:11:00 opstest systemd[1]: systemd-networkd-persistent-storage.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+Dec 02 07:11:00 opstest systemd[1]: Stopping systemd-networkd.service - Network Management...
+Dec 02 07:11:00 opstest systemd[1]: systemd-networkd.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped systemd-networkd.service - Network Management.
+Dec 02 07:11:00 opstest systemd[1]: Stopping systemd-udevd.service - Rule-based Manager for Device Events and Files...
+Dec 02 07:11:00 opstest systemd[1]: systemd-udevd.service: Deactivated successfully.
+Dec 02 07:11:00 opstest systemd[1]: Stopped systemd-udevd.service - Rule-based Manager for Device Events and Files.
+Dec 02 07:11:00 opstest systemd[1]: systemd-udevd.service: Consumed 1.274s CPU time over 3h 32min 6.967s wall clock time, 38.2M memory peak.
+Dec 02 07:11:00 opstest systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+Dec 02 07:11:00 opstest systemd-journald[5815]: Collecting audit messages is disabled.
+Dec 02 07:11:00 opstest systemd-journald[5815]: Journal started
+Dec 02 07:11:00 opstest systemd-journald[5815]: System Journal (/var/log/journal/e8a7081b9e9d3b9f94e2f87777d9518d) is 16M, max 1.8G, 1.8G free.
+Dec 02 07:11:00 opstest cron[5782]: (CRON) INFO (pidfile fd = 3)
+Dec 02 07:11:00 opstest systemd[1]: Started systemd-journald.service - Journal Service.
+Dec 02 07:11:00 opstest cron[5782]: (CRON) INFO (Skipping @reboot jobs -- not system startup)
+Dec 02 07:11:00 opstest PackageKit[5786]: daemon start
+Dec 02 07:11:00 opstest dbus-daemon[1156]: [system] Activating via systemd: service name='org.freedesktop.PolicyKit1' unit='polkit.service' requested by ':1.85' (uid=0 pid=5786 comm="/usr/libexec/packagekitd" label="unconfined")
+Dec 02 07:11:00 opstest systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+Dec 02 07:11:00 opstest sshd[5835]: Server listening on 0.0.0.0 port 22.
+Dec 02 07:11:01 opstest systemd[1]: Started ssh.service - OpenBSD Secure Shell server.
+Dec 02 07:11:01 opstest sshd[5835]: Server listening on :: port 22.
+Dec 02 07:11:01 opstest chronyd[5854]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 -DEBUG)
+Dec 02 07:11:01 opstest kernel: EXT4-fs error (device sda1): ext4_journal_check_start:84: comm rsyslogd: Detected aborted journal
+Dec 02 07:11:01 opstest kernel: EXT4-fs (sda1): Remounting filesystem read-only
+Dec 02 07:11:01 opstest chronyd[5854]: Loaded 0 symmetric keys
+Dec 02 07:11:01 opstest systemd[1]: Started chrony.service - chrony, an NTP client/server.
+Dec 02 07:11:01 opstest chronyd[5854]: Using leap second list /usr/share/zoneinfo/leap-seconds.list
+Dec 02 07:11:01 opstest chronyd[5854]: Frequency 3.146 +/- 0.039 ppm read from /var/lib/chrony/chrony.drift
+Dec 02 07:11:01 opstest chronyd[5854]: Loaded seccomp filter (level 1)
+Dec 02 07:11:01 opstest chronyd[5854]: Added pool 1.ntp.ubuntu.com
+Dec 02 07:11:01 opstest chronyd[5854]: Added pool 2.ntp.ubuntu.com
+Dec 02 07:11:01 opstest chronyd[5854]: Added pool 3.ntp.ubuntu.com
+Dec 02 07:11:01 opstest chronyd[5854]: Added pool 4.ntp.ubuntu.com
+Dec 02 07:11:01 opstest chronyd[5854]: Added pool ntp-bootstrap.ubuntu.com
+Dec 02 07:11:01 opstest systemd-resolved[5822]: Positive Trust Anchors:
+Dec 02 07:11:01 opstest systemd-resolved[5822]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+Dec 02 07:11:01 opstest systemd-resolved[5822]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+Dec 02 07:11:01 opstest systemd-resolved[5822]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+Dec 02 07:11:01 opstest polkitd[5817]: Started polkitd version 127
+Dec 02 07:11:01 opstest systemd-udevd[5839]: Using default interface naming scheme 'v259'.
+Dec 02 07:11:01 opstest systemd[1]: Started polkit.service - Authorization Manager.
+Dec 02 07:11:01 opstest dbus-daemon[1156]: [system] Successfully activated service 'org.freedesktop.PolicyKit1'
+Dec 02 07:11:01 opstest systemd-resolved[5822]: Using system hostname 'opstest'.
+Dec 02 07:11:01 opstest systemd[1]: Starting ModemManager.service - Modem Manager...
+Dec 02 07:11:01 opstest systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+Dec 02 07:11:01 opstest systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 02 07:11:01 opstest ModemManager[5882]: <msg> ModemManager (version 1.25.95) starting in system bus...
+Dec 02 07:11:01 opstest dbus-daemon[1156]: [system] Activating via systemd: service name='org.freedesktop.UDisks2' unit='udisks2.service' requested by ':1.90' (uid=0 pid=5826 comm="/usr/libexec/fwupd/fwupd" label="unconfined")
+Dec 02 07:11:01 opstest systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+Dec 02 07:11:01 opstest systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+Dec 02 07:11:01 opstest systemd[1]: Starting systemd-networkd.service - Network Management...
+Dec 02 07:11:01 opstest dbus-daemon[1156]: [system] Successfully activated service 'org.freedesktop.UDisks2'
+Dec 02 07:11:01 opstest systemd[1]: Started udisks2.service - Disk Manager.
+Dec 02 07:11:01 opstest systemd[1]: Started ModemManager.service - Modem Manager.
+Dec 02 07:11:01 opstest systemd-networkd[5895]: lo: Link UP
+Dec 02 07:11:01 opstest systemd-networkd[5895]: lo: Gained carrier
+Dec 02 07:11:01 opstest systemd-networkd[5895]: eth0: Link UP
+Dec 02 07:11:01 opstest systemd-networkd[5895]: eth0: Gained carrier
+Dec 02 07:11:01 opstest systemd-networkd[5895]: eth0: Gained IPv6LL
+Dec 02 07:11:01 opstest systemd[1]: Started rsyslog.service - System Logging Service.
+Dec 02 07:11:01 opstest rsyslogd[5897]: imuxsock: Acquired UNIX socket '/run/systemd/journal/syslog' (fd 3) from systemd.  [v8.2512.0]
+Dec 02 07:11:01 opstest rsyslogd[5897]: rsyslogd's groupid changed to 101
+Dec 02 07:11:01 opstest rsyslogd[5897]: rsyslogd's userid changed to 100
+Dec 02 07:11:01 opstest rsyslogd[5897]: [origin software="rsyslogd" swVersion="8.2512.0" x-pid="5897" x-info="https://www.rsyslog.com"] start
+Dec 02 07:11:01 opstest systemd[1]: Started systemd-networkd.service - Network Management.
+Dec 02 07:11:01 opstest systemd-networkd[5895]: eth0: Configuring with /run/systemd/network/10-netplan-eth0.network.
+Dec 02 07:11:01 opstest systemd[1]: Starting systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd...
+Dec 02 07:11:01 opstest systemd[1]: Starting systemd-networkd-wait-online.service - Wait for Network to be Online...
+Dec 02 07:11:01 opstest systemd-networkd[5895]: eth0: DHCPv4 address 10.97.0.167/24, gateway 10.97.0.1 acquired from 10.97.0.1
+Dec 02 07:11:01 opstest dbus-daemon[1156]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.92' (uid=998 pid=5895 comm="/usr/lib/systemd/systemd-networkd" label="unconfined")
+Dec 02 07:11:01 opstest systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+Dec 02 07:11:01 opstest systemd[1]: Finished systemd-networkd-persistent-storage.service - Enable Persistent Storage in systemd-networkd.
+Dec 02 07:11:01 opstest systemd[1]: Finished systemd-networkd-wait-online.service - Wait for Network to be Online.
+Dec 02 07:11:01 opstest systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+Dec 02 07:11:01 opstest dbus-daemon[1156]: [system] Successfully activated service 'org.freedesktop.hostname1'
+Dec 02 07:11:01 opstest systemd-hostnamed[5906]: Hostname set to <opstest> (static)
+Dec 02 07:11:01 opstest fwupd[5826]: 06:11:01.659 FuMain               fwupd 2.1.1 ready for requests (locale C.UTF-8)
+Dec 02 07:11:01 opstest systemd[1]: Started fwupd.service - Firmware update daemon.
+Dec 02 07:11:04 opstest kernel: kauditd_printk_skb: 10 callbacks suppressed
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.797:298): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=6086 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.797:299): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=6086 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.797:300): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=6086 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.797:301): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=6086 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.916:302): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=6091 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.917:303): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=6091 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.917:304): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=6091 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:04 opstest kernel: audit: type=1400 audit(1796191864.917:305): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=6091 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:05 opstest systemd[1]: Stopping fwupd.service - Firmware update daemon...
+Dec 02 07:11:05 opstest fwupd[5826]: 06:11:05.021 FuMain               Received SIGTERM
+Dec 02 07:11:05 opstest systemd[1]: Stopping packagekit.service - PackageKit Daemon...
+Dec 02 07:11:05 opstest systemd[1]: packagekit.service: Deactivated successfully.
+Dec 02 07:11:05 opstest systemd[1]: Stopped packagekit.service - PackageKit Daemon.
+Dec 02 07:11:05 opstest systemd[1]: Starting packagekit.service - PackageKit Daemon...
+Dec 02 07:11:05 opstest systemd[1]: fwupd.service: Deactivated successfully.
+Dec 02 07:11:05 opstest systemd[1]: Stopped fwupd.service - Firmware update daemon.
+Dec 02 07:11:05 opstest systemd[1]: Starting modprobe@sd_mod.service - Load Kernel Module sd_mod...
+Dec 02 07:11:05 opstest PackageKit[6103]: daemon start
+Dec 02 07:11:05 opstest systemd[1]: modprobe@sd_mod.service: Deactivated successfully.
+Dec 02 07:11:05 opstest systemd[1]: Finished modprobe@sd_mod.service - Load Kernel Module sd_mod.
+Dec 02 07:11:05 opstest systemd[1]: Starting fwupd.service - Firmware update daemon...
+Dec 02 07:11:05 opstest systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 02 07:11:05 opstest fwupd[6113]: 06:11:05.369 FuMain               fwupd 2.1.1 ready for requests (locale C.UTF-8)
+Dec 02 07:11:05 opstest systemd[1]: Started fwupd.service - Firmware update daemon.
+Dec 02 07:11:05 opstest ModemManager[5882]: <msg> [base-manager] couldn't check support for device '/sys/devices/pci0000:00/0000:00:03.0': not supported by any plugin
+Dec 02 07:11:07 opstest kernel: audit: type=1400 audit(1796191867.395:306): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=6252 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:07 opstest kernel: audit: type=1400 audit(1796191867.395:307): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=6252 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+Dec 02 07:11:07 opstest ModemManager[5882]: <msg> caught signal, shutting down...
+Dec 02 07:11:07 opstest systemd[1]: Stopping ModemManager.service - Modem Manager...
+Dec 02 07:11:07 opstest ModemManager[5882]: <msg> ModemManager is shut down
+Dec 02 07:11:07 opstest systemd[1]: ModemManager.service: Deactivated successfully.
+Dec 02 07:11:07 opstest systemd[1]: Stopped ModemManager.service - Modem Manager.
+Dec 02 07:11:07 opstest systemd[1]: Stopping polkit.service - Authorization Manager...
+Dec 02 07:11:07 opstest systemd[1]: polkit.service: Deactivated successfully.
+Dec 02 07:11:07 opstest systemd[1]: Stopped polkit.service - Authorization Manager.
+Dec 02 07:11:07 opstest systemd[1]: Starting polkit.service - Authorization Manager...
+Dec 02 07:11:07 opstest polkitd[6272]: Started polkitd version 127
+Dec 02 07:11:07 opstest systemd[1]: Started polkit.service - Authorization Manager.
+Dec 02 07:11:07 opstest systemd[1]: Starting ModemManager.service - Modem Manager...
+Dec 02 07:11:07 opstest ModemManager[6286]: <msg> ModemManager (version 1.25.95) starting in system bus...
+Dec 02 07:11:07 opstest systemd[1]: Started ModemManager.service - Modem Manager.
+Dec 02 07:11:10 opstest kernel: kauditd_printk_skb: 6 callbacks suppressed
+Dec 02 07:11:10 opstest kernel: audit: type=1400 audit(1796191870.186:314): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=6451 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
