@@ -46,10 +46,7 @@ def analyze_log(log_message: str) -> tuple[LogAnalysis, Usage]:
                 messages=messages,
                 output_format=LogAnalysis
             ) as stream:
-                for text in stream.text_stream:
-                    print(text, end="", flush=True)
                 message = stream.get_final_message()
-            print()
             return message.parsed_output, message.usage
         except ValidationError as ve:
             print(f"Attempt {attempts + 1}/{MAX_ATTEMPTS}: Error occurred while parsing log message: {ve}")
