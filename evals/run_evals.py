@@ -17,7 +17,7 @@ AI_MODEL = os.getenv("OPSAGENT_MODEL")
 # En log fejler på årsag, hvis andelen af fundne keywords er under denne grænse
 CAUSE_THRESHOLD = 0.5
 
-def eval_promt(analysis: LogAnalysis, expected: dict) -> dict:
+def eval_prompt(analysis: LogAnalysis, expected: dict) -> dict:
     severity_match = analysis.severity == expected["severity"]
     service_match = normalize(analysis.service) == normalize(expected["service"])
     cause_keywords = expected.get("cause_keywords", [])
@@ -65,7 +65,7 @@ def analyze_logs(logs_list: Path, expected_results: dict) -> list:
                     },
                 })
                 continue
-            eval_result = eval_promt(analysis, expected)
+            eval_result = eval_prompt(analysis, expected)
             usage_dict = usage.model_dump(include={
                 "input_tokens", "output_tokens",
                 "cache_creation_input_tokens", "cache_read_input_tokens",

@@ -67,7 +67,7 @@
   },
   "nginx_port_in_use.log": {
     "severity": "error",
-    "service": "nginx",
+    "service": "legacy-web",
     "cause_keywords": ["address already in use", "bind()"],
     "uncertain": false
   },
