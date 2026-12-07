@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 from anthropic import Anthropic
 from anthropic.types import Usage
-import os, subprocess
+import os, subprocess, sys
 
 from pydantic import ValidationError
 from opsagent.schemas import LogAnalysis
@@ -49,7 +49,7 @@ def analyze_log(log_message: str) -> tuple[LogAnalysis, Usage]:
                 message = stream.get_final_message()
             return message.parsed_output, message.usage
         except ValidationError as ve:
-            print(f"Attempt {attempts + 1}/{MAX_ATTEMPTS}: Error occurred while parsing log message: {ve}")
+            print(f"Attempt {attempts + 1}/{MAX_ATTEMPTS}: Error occurred while parsing log message: {ve}", file=sys.stderr)
             if attempts == MAX_ATTEMPTS - 1:
                 raise
             messages.append({
