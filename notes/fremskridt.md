@@ -5,7 +5,7 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 6 af 26 plandage færdige · Næste plandag: P07 · på planen (P07 er planlagt 7/12, i dag)
+**Status:** 7 af 26 plandage færdige · Næste plandag: P08 · 1 dag foran planen (P08 er planlagt 8/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
@@ -16,7 +16,7 @@
 - [x] P06 · 5/12 · Projektdag: CLI, tests og README ✅ 2026-12-07
 
 ## Uge 50: Værktøjer, agenter og RAG
-- [ ] P07 · 7/12 · Første værktøj
+- [x] P07 · 7/12 · Første værktøj ✅ 2026-12-07
 - [ ] P08 · 8/12 · Flere værktøjer og godt værktøjsdesign
 - [ ] P09 · 9/12 · ReAct-løkken
 - [ ] P10 · 10/12 · RAG, del 1 (indeksering)
