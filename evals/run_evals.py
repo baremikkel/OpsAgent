@@ -3,32 +3,19 @@ from pathlib import Path
 from datetime import datetime
 import time
 from dotenv import load_dotenv
-import os, json, re
+import os, json
 from opsagent.explain_log import analyze_log
 
 from pydantic import ValidationError
 from opsagent.schemas import LogAnalysis
+from opsagent.evaluation import normalize
+from opsagent.pricing import PRICES, cost_usd
 
 load_dotenv()
 
 AI_MODEL = os.getenv("OPSAGENT_MODEL")
-# USD per million tokens pr 6/12-26
-PRICES = {
-    "claude-haiku-5-5": {
-        "input_tokens": 0.10,
-        "output_tokens": 0.50,
-        "cache_creation_input_tokens": 0.125,
-        "cache_read_input_tokens": 0.01,
-    },
-}
 # En log fejler på årsag, hvis andelen af fundne keywords er under denne grænse
 CAUSE_THRESHOLD = 0.5
-
-def normalize(service_name: str) -> str:
-    """Reduces a service name to the bare name: no .service suffix, instance or version."""
-    name = service_name.lower().strip().removesuffix(".service")
-    name = name.split("@")[0]
-    return re.sub(r"[-\s]v?\d+(\.\d+)*(-main)?$", "", name)
 
 def eval_promt(analysis: LogAnalysis, expected: dict) -> dict:
     severity_match = analysis.severity == expected["severity"]
@@ -154,10 +141,6 @@ def usage_total(results: list):
             total_usage[key] += values.get(key) or 0
     total_usage["seconds"] = round(total_usage["seconds"], 2)
     return total_usage
-
-def cost_usd(usage: dict, model: str) -> float:
-    prices = PRICES[model]
-    return sum((usage.get(k) or 0) * price for k, price in prices.items()) / 1_000_000
 
 def save_results(scores: dict, failed: list, results: list, totals: dict) -> Path:
     """Saves a run to evals/results/<timestamp>.json."""
