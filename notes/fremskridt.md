@@ -5,7 +5,7 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 5 af 26 plandage færdige · Næste plandag: P06 · 2 dage foran (P06 er planlagt 5/12)
+**Status:** 5 af 26 plandage færdige · Næste plandag: P06 (fortsæt) · 1 dag bagud (P06 var planlagt 5/12, i dag er 7/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
@@ -13,7 +13,7 @@
 - [x] P03 · 2/12 · Struktureret output ✅ 2026-12-01
 - [x] P04 · 3/12 · Evaluering af prompts ✅ 2026-12-03
 - [x] P05 · 4/12 · Streaming, tokens og omkostninger ✅ 2026-12-03
-- [ ] P06 · 5/12 · Projektdag: CLI, tests og README
+- [ ] P06 · 5/12 · Projektdag: CLI, tests og README 🟡 delvist: pytest-tests (med mocket API) og README mangler
 
 ## Uge 50: Værktøjer, agenter og RAG
 - [ ] P07 · 7/12 · Første værktøj
