@@ -46,4 +46,4 @@ CHECK_DISK_TOOL = {
 
 if __name__ == "__main__":
     d = check_disk()
-    print(d)
+    

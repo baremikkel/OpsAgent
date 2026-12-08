@@ -5,6 +5,7 @@ from anthropic import Anthropic
 import os
 
 from opsagent.tools.disk import check_disk, CHECK_DISK_TOOL
+from opsagent.tools.processes import top_processes, TOP_PROCESSES_TOOL
 
 
 load_dotenv()
@@ -12,10 +13,16 @@ AI_MODEL = os.getenv("OPSAGENT_MODEL")
 MAX_ROUNDS = 5
 client = Anthropic()
 
+TOOL_FUNCTIONS = {
+    "check_disk": check_disk,
+    "top_processes": top_processes,
+}
+TOOL_SCHEMAS = [CHECK_DISK_TOOL, TOP_PROCESSES_TOOL]
+
 def run_tool(tool_name, tool_input):
-    if tool_name == "check_disk":
-        return check_disk(**tool_input)
-    raise  ValueError(f"Ukendt værktøj: {tool_name}")
+    if tool_name not in TOOL_FUNCTIONS:
+        raise ValueError(f"Ukendt værktøj: {tool_name}")
+    return TOOL_FUNCTIONS[tool_name](**tool_input)
 
 def run_tools(message):
     tool_requests = [
@@ -49,7 +56,7 @@ def agent_chat(message: str) -> str:
         response = client.messages.create(
             model=AI_MODEL,
             max_tokens=5000,
-            tools=[CHECK_DISK_TOOL],
+            tools=TOOL_SCHEMAS,
             messages=conversation,
         )
 
@@ -63,5 +70,5 @@ def agent_chat(message: str) -> str:
 
 
 if __name__ == "__main__":
-    print(agent_chat("Er der nok ledig diskplads på serveren?"))
+    print(agent_chat("hvorfor er maskinen langsom?"))
 
