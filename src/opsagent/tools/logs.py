@@ -1,32 +1,36 @@
-from pathlib import Path
-import subprocess, tomllib
+import subprocess
+from . import config
 
 MAX_LINES = 150
 TIMEOUT = 10
 
-with open(Path(__file__).parents[3] / "config.local.toml", "rb") as file:
-    ALLOWED_SERVICES = tomllib.load(file)["services"]["allowlist"]
+ALLOWED_SERVICES = config.load_allowlist()
 
-def read_log(service, lines = 100):
-    if lines <= 0 or lines > MAX_LINES:
-        raise ValueError(f"The parameter 'lines' has to be between 1 and {MAX_LINES}")
+def read_log(service: str, lines: int = 100) -> str:
+    """Return the latest `lines` journal lines for an allowlisted systemd service."""
+    if lines < 1 or lines > MAX_LINES:
+        raise ValueError(f"lines must be between 1 and {MAX_LINES}, got {lines}")
     if service not in ALLOWED_SERVICES:
-        raise ValueError(f"The service {service} is not allowed to be checked, allowed services {ALLOWED_SERVICES}")
+        raise ValueError(f"Service '{service}' is not allowed. Allowed services: {ALLOWED_SERVICES}")
 
-    journal = ["journalctl", "-u", f"{service}", "-n", f"{lines}", "--no-pager"]
+    journal = ["journalctl", "-u", service, "-n", str(lines), "--no-pager"]
     try:
         log_message = subprocess.run(journal, capture_output=True, text=True, timeout=TIMEOUT)
-    except subprocess.TimeoutExpired as te: 
-        raise TimeoutError(f"journalctl canceled after {TIMEOUT} seconds") from te
-    
+    except subprocess.TimeoutExpired as te:
+        raise TimeoutError(f"journalctl did not respond within {TIMEOUT} seconds") from te
+
     if log_message.returncode != 0:
-        raise RuntimeError(f"Error: {log_message.stderr}")
-    elif log_message.returncode == 0 and log_message.stderr != "":
-        return f"{log_message.stdout} \n\n Warning: {log_message.stderr}" 
-    elif log_message.stdout == "" or log_message.stdout.strip() == "-- No entries --":
-        return f"No logs found for {service}"
+        raise RuntimeError(f"journalctl failed: {log_message.stderr.strip()}")
+
+    stdout = log_message.stdout.strip()
+    if stdout == "" or stdout == "-- No entries --":
+        result = f"No logs found for {service}"
     else:
-        return log_message.stdout
+        result = stdout
+
+    if log_message.stderr.strip():
+        result += f"\n\nWarning: {log_message.stderr.strip()}"
+    return result
 
 READ_LOG_TOOL = {
     "name": "read_log",
@@ -68,4 +72,4 @@ READ_LOG_TOOL = {
 
 
 if __name__ == "__main__":
-    l = read_log("nginx")
+    print(read_log("cron", 10))

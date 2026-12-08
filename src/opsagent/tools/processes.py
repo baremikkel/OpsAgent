@@ -3,31 +3,32 @@ import psutil
 
 MAX_PROCESSES = 50
 
-def top_processes(n:int = 10):
-    """
-    Returns the 'n' processes that uses the most cpu, n should be larger than 0
-    """
-    if n <= 0 or n > MAX_PROCESSES:
-        raise ValueError(f"The parameter given has to be between 1 and {MAX_PROCESSES}")
+SAMPLE_SECONDS = 0.5
 
-    
-    for proc in psutil.process_iter(['cpu_percent']):
-        proc.cpu_percent(None)
+def top_processes(n: int = 10) -> list[dict]:
+    """Return the `n` processes using the most CPU, measured over SAMPLE_SECONDS."""
+    if n < 1 or n > MAX_PROCESSES:
+        raise ValueError(f"n must be between 1 and {MAX_PROCESSES}, got {n}")
 
-    time.sleep(0.5)
+    # First pass only sets the starting point: cpu_percent() returns 0.0 on its first call.
+    # process_iter() caches the Process objects, so the second pass measures since this one.
+    for _ in psutil.process_iter(["cpu_percent"]):
+        pass
+
+    time.sleep(SAMPLE_SECONDS)
 
     processes = []
-    for proc in psutil.process_iter(['pid','name','cpu_percent','memory_percent'],ad_value=0.0):
-            
-        if proc.info['cpu_percent'] > 0.0:
+    for proc in psutil.process_iter(["pid", "name", "cpu_percent", "memory_percent"], ad_value=0.0):
+        info = proc.info
+        if info["cpu_percent"] > 0.0:
             processes.append({
-                "pid": proc.info['pid'],
-                "name": proc.info['name'],
-                "cpu_percent": round(proc.info['cpu_percent'],2),
-                "memory_percent": round(proc.info['memory_percent'],2),
+                "pid": info["pid"],
+                "name": info["name"],
+                "cpu_percent": round(info["cpu_percent"], 2),
+                "memory_percent": round(info["memory_percent"], 2),
             })
     processes.sort(key=lambda process: process["cpu_percent"], reverse=True)
-    
+
     return processes[:n]
 
 
