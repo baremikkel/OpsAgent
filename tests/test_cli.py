@@ -33,7 +33,7 @@ def test_app(args, tmp_path):
 def test_empty_file(tmp_path):
     log = tmp_path / "x.log"
     log.write_text("")
-    result = runner.invoke(app,[str(log)])
+    result = runner.invoke(app,["analyze",str(log)])
     assert result.exit_code == 1
 
 FAKE_ANALYSIS = LogAnalysis(
@@ -63,12 +63,12 @@ def received(monkeypatch):
     return calls
 
 
-#Gyldig analyse
+#Gyldig analyze
 def test_valid_analysis_prints_json(tmp_path, received):
     log = tmp_path / "x.log"
     log.write_text("en linje\n")
 
-    result = runner.invoke(app, [str(log)])
+    result = runner.invoke(app, ["analyze", str(log)])
 
     assert result.exit_code == 0
     assert len(received) == 1
@@ -81,7 +81,7 @@ def test_last_sends_only_last_lines(tmp_path, received):
     log = tmp_path / "x.log"
     log.write_text("".join(f"{x} linje\n" for x in range(10)))
 
-    result = runner.invoke(app, [str(log), "--last", "3"])
+    result = runner.invoke(app, ["analyze", str(log), "--last", "3"])
 
     assert result.exit_code == 0
     assert len(received) == 1
