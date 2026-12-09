@@ -1,13 +1,37 @@
 import json
+import sys
 
 from dotenv import load_dotenv
 from anthropic import Anthropic
 import os
 from opsagent.tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
+from opsagent import load_config
 
 load_dotenv()
+
 AI_MODEL = os.getenv("OPSAGENT_MODEL")
-MAX_ROUNDS = 5
+SYSTEM_PROMPT = """
+    <Rolle>
+    Du er en erfaren dansk Linux-driftingeniør, der er ekspert i at fejlsøge en server.
+    Du har fået til opgave at fejlsøge en Linux-server og har kun læsende værktøjer tilrådighed.
+    Du må ikke lave nogle ændringer, men komme med forslag til hvad problemet er og hvordan det kan løses
+    Du returner en forklaring, der er kortfattet, klar og er skrevet på dansk.
+    </Rolle>
+    <Arbejdsgang>
+    Før du gør brug af et værktøj skal du give en kort beskrivelse hvad du vil undersøge og hvorfor.
+    Efter resultatet skal du skrive hvad det viste og om din hypotese holder.
+    </Arbejdsgang>
+    <Stop>
+    Når du har fundet en sandsynlig årsag til problemet med beviser for hvorfor det er årsagen
+    Når de værktøjer du har til rådighed ikke lader dig komme videre
+    </Stop>
+    <Svarformulering>
+    Dit svar skal være formateret med en årsag, hvad værktøjsresultaterne beviser og foreslået løsning, som et menneske skal udfører
+    </Svarformulering>
+"""
+
+max_steps:int = load_config()['max_steps']
+observation_slices: int = load_config()['observation_log_slice']
 client = Anthropic()
 
 
@@ -25,10 +49,12 @@ def run_tools(message):
     for tool_request in tool_requests:
         try:
             tool_output = run_tool(tool_request.name, tool_request.input)
+            if not isinstance(tool_output, str):
+                tool_output = json.dumps(tool_output, indent=2)
             tool_result_block = {
                 "type": "tool_result",
                 "tool_use_id": tool_request.id,
-                "content": json.dumps(tool_output),
+                "content": tool_output,
                 "is_error": False
             }
         except Exception as e:
@@ -41,26 +67,55 @@ def run_tools(message):
         tool_result_blocks.append(tool_result_block)
     return tool_result_blocks
 
+def log_react_thoughts(round_no, content: list):
+    # TODO: Ændre til python logging modul
+    for block in content:
+        if block.type == "text":
+            print(f"[Trin {round_no}] Tanke:", block.text, file=sys.stderr)
+        elif block.type == "tool_use":
+            print(f"[Trin {round_no}] Handling:", block.name, block.input, file=sys.stderr)
+
+def log_react_observation(round_no, tool_results: list, response):
+    tools = {}
+    for block in response.content:
+        if block.type == "tool_use":
+            tools[block.id] = block.name
+
+    for result in tool_results:
+        lines = result["content"].split("\n")
+        content_sliced = "\n" + "\n".join(lines[:observation_slices])
+        if len(lines) > observation_slices:
+            content_sliced += f"\n... ({len(lines) - observation_slices} linjer mere)"
+        if result["is_error"] is True:
+            print(f"[Trin {round_no}] Observation:", "Tool brugt:",tools[result["tool_use_id"]], "Tool fejlede:",result["is_error"], "Indhold:", content_sliced, file=sys.stderr)
+        else:
+            print(f"[Trin {round_no}] Observation:", "Tool brugt:",tools[result["tool_use_id"]], "Indhold:", content_sliced, file=sys.stderr)
+
 def agent_chat(message: str) -> str:
     conversation = [{"role": "user", "content": message}]
 
-    for round_no in range(1, MAX_ROUNDS + 1):
+    for round_no in range(1, max_steps + 1):
         response = client.messages.create(
             model=AI_MODEL,
             max_tokens=5000,
             tools=TOOL_SCHEMAS,
             messages=conversation,
+            system=SYSTEM_PROMPT,
         )
+
+        log_react_thoughts(round_no, response.content)
 
         if response.stop_reason != "tool_use":
             return "".join(block.text for block in response.content if block.type == "text")
 
-        conversation.append({"role": "assistant", "content": response.content})
-        conversation.append({"role": "user", "content": run_tools(response)})
+        conversation.append({"role": "assistant", "content": response.content}) 
+        tool_response = run_tools(response)
+        conversation.append({"role": "user", "content": tool_response})
+        log_react_observation(round_no,tool_response, response)
 
-    raise RuntimeError(f"Agenten blev ikke færdig inden for {MAX_ROUNDS} runder")
+    raise RuntimeError(f"Agenten blev ikke færdig inden for {max_steps} runder")
 
 
 if __name__ == "__main__":
-    print(agent_chat("Kører cron, og er der fejl i loggen?"))
+    agent_chat("Hvorfor virker webserveren ikke?")
 
