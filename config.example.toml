@@ -14,6 +14,8 @@ allowlist = ["nginx", "ssh", "cron"]
 # Skrivende værktøjer (f.eks. restart_service) er slået fra som standard.
 allow_write = false
 max_log_lines = 200
+max_steps = 10
+observation_log_slice = 5
 
 [paths]
 runbooks = "runbooks"
