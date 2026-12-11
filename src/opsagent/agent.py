@@ -49,14 +49,17 @@ def run_tools(message):
     for tool_request in tool_requests:
         try:
             tool_output = run_tool(tool_request.name, tool_request.input)
+
             if not isinstance(tool_output, str):
                 tool_output = json.dumps(tool_output, indent=2)
+
             tool_result_block = {
                 "type": "tool_result",
                 "tool_use_id": tool_request.id,
                 "content": tool_output,
                 "is_error": False
             }
+
         except Exception as e:
             tool_result_block = {
                 "type": "tool_result",
@@ -64,7 +67,9 @@ def run_tools(message):
                 "content": f"Error: {e}",
                 "is_error": True
             }
+
         tool_result_blocks.append(tool_result_block)
+        
     return tool_result_blocks
 
 def log_react_thoughts(round_no, content: list):
