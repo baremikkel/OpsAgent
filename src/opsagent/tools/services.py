@@ -1,5 +1,5 @@
 import subprocess
-from . import config
+from .. import config
 
 ALLOWED_SERVICES = config.load_allowlist()
 TIMEOUT = 10

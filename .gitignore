@@ -1,6 +1,5 @@
 # Hemmeligheder: må ALDRIG committes
 .env
-
 # Python
 .venv/
 __pycache__/
@@ -18,7 +17,7 @@ chroma/
 *.sqlite3
 /logs/
 /evals/results/
-
+/temp
 # Konfiguration per maskine
 config.local.toml
 

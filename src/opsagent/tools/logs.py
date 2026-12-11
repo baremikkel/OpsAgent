@@ -1,5 +1,5 @@
 import subprocess
-from . import config
+from .. import config
 
 MAX_LINES = 150
 TIMEOUT = 10
