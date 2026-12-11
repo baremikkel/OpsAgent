@@ -1,11 +1,8 @@
-import json
-import sys
-
+import json, sys, os
 from dotenv import load_dotenv
 from anthropic import Anthropic
-import os
 from opsagent.tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
-from opsagent import load_config
+from opsagent.config import load_tools
 
 load_dotenv()
 
@@ -30,8 +27,8 @@ SYSTEM_PROMPT = """
     </Svarformulering>
 """
 
-max_steps:int = load_config()['max_steps']
-observation_slices: int = load_config()['observation_log_slice']
+max_steps:int = load_tools()["max_steps"]
+observation_slices: int = load_tools()["observation_log_slice"]
 client = Anthropic()
 
 
