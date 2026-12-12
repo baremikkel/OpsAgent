@@ -55,11 +55,11 @@ def test_only_text_block():
     assert agent.run_tools(message(text("test text"))) == []
 
 cases = [
-    ("string", "string"),
-    (["string","string"],'[\n  "string",\n  "string"\n]'),
-    ({"active": None, "restarts": 123}, '{\n  "active": null,\n  "restarts": 123\n}'),
-    (None, "null"),
-    (123, "123"),
+    pytest.param("string", "string", id="streng sendes som den er"),
+    pytest.param(["string","string"],'[\n  "string",\n  "string"\n]', id="liste bliver JSON"),
+    pytest.param({"active": None, "restarts": 123}, '{\n  "active": null,\n  "restarts": 123\n}', id="dict bliver JSON"),
+    pytest.param(None, "null", id="None bliver null"),
+    pytest.param(123, "123", id="tal bliver JSON"),
 ]
 
 @pytest.mark.parametrize("value,expected",cases)

@@ -15,32 +15,32 @@ VALID = {
 
 # Skal give ValidationError
 invalid_cases = [
-    ("confidence", 1.5),        # over 1
-    ("confidence", -0.1),       # under 0
-    ("confidence", "høj"),      # ikke et tal
-    ("severity", "fatal"),      # ikke i Literal
-    ("severity", "Error"),      # stort bogstav
-    ("severity", ""),
-    ("evidence", "én streng"),  # skal være en liste
-    ("evidence", None),
-    ("service", None),
+    pytest.param("confidence", 1.5, id="confidence over 1"),
+    pytest.param("confidence", -0.1, id="confidence under 0"),
+    pytest.param("confidence", "høj", id="confidence ikke et tal"),
+    pytest.param("severity", "fatal", id="severity ikke i Literal"),
+    pytest.param("severity", "Error", id="severity med stort bogstav"),
+    pytest.param("severity", "", id="severity tom"),
+    pytest.param("evidence", "én streng", id="evidence ikke en liste"),
+    pytest.param("evidence", None, id="evidence None"),
+    pytest.param("service", None, id="service None"),
 ]
 
 # Skal bestå (grænseværdier og tilladte varianter)
 valid_cases = [
-    ("confidence", 0),          # nedre grænse er inklusiv
-    ("confidence", 1),          # øvre grænse er inklusiv
-    ("confidence", "0.5"),      # Pydantic konverterer strengen
-    ("evidence", []),           # tom liste er ok (f.eks. ved info)
-    ("severity", "info"),
+    pytest.param("confidence", 0, id="confidence 0 er tilladt"),
+    pytest.param("confidence", 1, id="confidence 1 er tilladt"),
+    pytest.param("confidence", "0.5", id="confidence som streng konverteres"),
+    pytest.param("evidence", [], id="evidence tom liste"),
+    pytest.param("severity", "info", id="severity info"),
 ]
 
 # service-validatoren: (input, forventet)
 service_cases = [
-    (" Nginx.service ", "nginx"),
-    ("NGINX", "nginx"),
-    ("postgresql@16-main.service", "postgresql@16-main"),  # validatoren fjerner ikke instans
-    ("none", "none"),
+    pytest.param(" Nginx.service ", "nginx", id="mellemrum, stort bogstav og .service"),
+    pytest.param("NGINX", "nginx", id="kun store bogstaver"),
+    pytest.param("postgresql@16-main.service", "postgresql@16-main", id="instans bevares"),
+    pytest.param("none", "none", id="none er et gyldigt navn"),
 ]
 
 @pytest.mark.parametrize("parameter,value",invalid_cases)

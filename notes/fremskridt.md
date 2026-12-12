@@ -5,7 +5,7 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 9 af 26 plandage færdige · Næste plandag: P10 · på planen (P10 er planlagt 10/12)
+**Status:** 9 af 26 plandage færdige · Næste plandag: P10 · 1 dag bagud (P10 var planlagt 10/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
@@ -19,7 +19,7 @@
 - [x] P07 · 7/12 · Første værktøj ✅ 2026-12-07
 - [x] P08 · 8/12 · Flere værktøjer og godt værktøjsdesign ✅ 2026-12-08
 - [x] P09 · 9/12 · ReAct-løkken ✅ 2026-12-09
-- [ ] P10 · 10/12 · RAG, del 1 (indeksering)
+- [ ] P10 · 10/12 · RAG, del 1 (indeksering) 🟡 delvist: dokumenterne indlæses (`load_documents`); rensning, chunking, ChromaDB og noter til Læst/Kursus mangler
 - [ ] P11 · 11/12 · RAG, del 2 (søgning som værktøj)
 - [ ] P12 · 12/12 · Projektdag: fejlscenarier
 

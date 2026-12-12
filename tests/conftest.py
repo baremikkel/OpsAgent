@@ -1,4 +1,4 @@
-"""Fælles fixtures til værktøjstestene."""
+"""Fælles fixtures til alle tests (værktøjer og RAG)."""
 import subprocess
 
 import pytest
