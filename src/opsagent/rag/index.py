@@ -14,7 +14,6 @@ Første gang den bruges, henter Chroma modellen (ca. 80 MB) til ~/.cache/chroma.
 """
 import chromadb
 from chromadb.errors import NotFoundError
-import asyncio
 from opsagent.config import load_path
 from opsagent.rag.chunking import Chunk
 
