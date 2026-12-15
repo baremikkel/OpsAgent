@@ -1,0 +1,90 @@
+{
+  "description": "Testsæt til søgningen (P11). Et spørgsmål er et hit @k, hvis mindst ét af top-k hits matcher ét af de forventede. Et match kræver samme source og, hvis path er angivet, samme path (alle parts af en sektion tæller). Facit er valgt ud fra chunkenes stier og tekst, før søgningen blev kørt.",
+  "cases": [
+    {
+      "id": "failed-units",
+      "kind": "let",
+      "query": "list units in failed state",
+      "expected": [
+        {"source": "man:systemctl", "path": "OPTIONS > --failed"}
+      ]
+    },
+    {
+      "id": "is-enabled",
+      "kind": "let",
+      "query": "check if a service starts automatically at boot",
+      "note": "Facit er bevidst kun is-enabled (2026-12-15): enable ændrer tilstanden, men spørgsmålet er at tjekke den. Casen fejler i alle tre metoder og viser en reel svaghed.",
+      "expected": [
+        {"source": "man:systemctl", "path": "COMMANDS > Unit File Commands > is-enabled UNIT..."}
+      ]
+    },
+    {
+      "id": "daemon-reload",
+      "kind": "let",
+      "query": "I edited a unit file, how do I make systemd pick up the change",
+      "expected": [
+        {"source": "man:systemctl", "path": "COMMANDS > Manager State Commands > daemon-reload"}
+      ]
+    },
+    {
+      "id": "journal-disk-usage",
+      "kind": "let",
+      "query": "how much disk space do the journal logs use",
+      "expected": [
+        {"source": "man:journalctl", "path": "COMMANDS > --disk-usage"}
+      ]
+    },
+    {
+      "id": "unit-logs-since-boot",
+      "kind": "svaer-spredt",
+      "query": "show logs for one service since last boot",
+      "expected": [
+        {"source": "man:journalctl", "path": "FILTERING OPTIONS > -u, --unit=UNIT|PATTERN"},
+        {"source": "man:journalctl", "path": "FILTERING OPTIONS > -b [[ID][±offset]|all], --boot[=[ID][±offset]|all]"}
+      ],
+      "note": "Svaret er spredt over to chunks (-u og -b). Fejlede med ren vektorsøgning 2026-12-14. Hit @3 kræver kun ét af dem; tjek også, om begge kommer med."
+    },
+    {
+      "id": "vacuum-time",
+      "kind": "praecist-flag",
+      "query": "journalctl --vacuum-time",
+      "expected": [
+        {"source": "man:journalctl", "path": "COMMANDS > --vacuum-size=, --vacuum-time=, --vacuum-files="}
+      ]
+    },
+    {
+      "id": "lines-flag",
+      "kind": "praecist-flag",
+      "query": "what does journalctl -n do",
+      "expected": [
+        {"source": "man:journalctl", "path": "OUTPUT OPTIONS > -n, --lines="}
+      ],
+      "note": "Kort flag uden ord: svært for embeddings, oplagt for BM25."
+    },
+    {
+      "id": "dansk-webserver",
+      "kind": "dansk",
+      "query": "webserveren svarer ikke efter genstart",
+      "expected": [
+        {"source": "runbook:nginx-starter-ikke.md"}
+      ],
+      "note": "Ingen ord fra runbookens titel ('nginx', 'starter'). Tester, om MiniLM forstår dansk eller kun matcher ord."
+    },
+    {
+      "id": "dansk-ingen-plads",
+      "kind": "dansk",
+      "query": "der er ingen plads tilbage på serveren",
+      "expected": [
+        {"source": "runbook:disken-er-fuld.md"}
+      ],
+      "note": "Ingen ord fra titlen ('disken', 'fuld')."
+    },
+    {
+      "id": "intet-svar-postgres",
+      "kind": "intet-svar",
+      "query": "how do I tune shared_buffers in postgres",
+      "expected": [],
+      "note": "Der er ingen Postgres-dokumentation i indekset. Tæller ikke med i hit rate. Notér i stedet afstanden på top-hit: er den tydeligt højere end for de rigtige hits?"
+    }
+  ]
+}

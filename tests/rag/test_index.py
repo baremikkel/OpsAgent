@@ -19,7 +19,6 @@ from chromadb.errors import NotFoundError
 
 from opsagent.rag import index
 
-
 # --- build_index -----------------------------------------------------------
 # Alle tests giver client med. Uden den bruger build_index get_client() og overskriver chroma/.
 
@@ -63,13 +62,17 @@ def test_build_index_gemmer_tekst_og_metadata(chunks, client):
 
 
 def test_build_index_tom_liste(client):
-    """chunks=[] giver i dag en ValueError fra Chroma (add kræver ikke-tomme lister).
+    """chunks=[] giver en tydelig ValueError, før noget slettes."""
+    with pytest.raises(ValueError, match="ingen chunks"):
+        index.build_index([], client)
 
-    Testen låser den nuværende adfærd fast. Hvis du hellere vil have en tom collection,
-    så ret build_index og testen sammen.
-    """
+
+def test_build_index_tom_liste_roerer_ikke_eksisterende_indeks(client, chunks):
+    """En fejl i ingest (tom liste) må ikke slette et indeks, der virker."""
+    index.build_index(chunks, client)
     with pytest.raises(ValueError):
         index.build_index([], client)
+    assert client.get_collection(name=index.COLLECTION_NAME).count() == len(chunks)
 
 
 # --- search ----------------------------------------------------------------

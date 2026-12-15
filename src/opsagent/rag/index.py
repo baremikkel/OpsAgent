@@ -14,6 +14,7 @@ Første gang den bruges, henter Chroma modellen (ca. 80 MB) til ~/.cache/chroma.
 """
 import chromadb
 from chromadb.errors import NotFoundError
+
 from opsagent.config import load_path
 from opsagent.rag.chunking import Chunk
 
@@ -29,6 +30,9 @@ def get_client() -> chromadb.ClientAPI:
 def build_index(chunks: list[Chunk], client: chromadb.ClientAPI | None = None) -> chromadb.Collection:
     if client is None:
         client = get_client()
+    # Tjek før sletning: en tom liste (f.eks. fejl i ingest) må ikke efterlade os uden indeks.
+    if not chunks:
+        raise ValueError("build_index fik ingen chunks; det eksisterende indeks er ikke rørt")
 
     try:
         client.delete_collection(name=COLLECTION_NAME)
@@ -49,7 +53,7 @@ def build_index(chunks: list[Chunk], client: chromadb.ClientAPI | None = None) -
         metadatas = [chunk.metadata for chunk in chunks]
     )
     return collection
-    
+
 
 
 def search(query: str, n_results: int = 5, client: chromadb.ClientAPI | None = None) -> list[dict]:
