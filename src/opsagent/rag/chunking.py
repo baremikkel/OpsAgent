@@ -5,8 +5,8 @@ Flow:  content_paths / markdown_paths  →  chunk_blocks(...)  →  list[Chunk] 
                                          ├─ split_text   (rekursiv opdeling: afsnit → linjer → ord → tegn)
                                          └─ add_overlap  (slutningen af chunk N foran chunk N+1)
 """
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 # Antagelser, samlet ét sted
 CHARS_PER_TOKEN = 4    # grov tilnærmelse; der er ingen lokal Claude-tokenizer

@@ -1,5 +1,5 @@
-from pathlib import Path
 import tomllib
+from pathlib import Path
 
 PARENT_ROOT = Path(__file__).parents[2]
 

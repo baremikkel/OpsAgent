@@ -1,4 +1,5 @@
 import subprocess
+
 from .. import config
 
 ALLOWED_SERVICES = config.load_allowlist()

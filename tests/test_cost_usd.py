@@ -1,5 +1,6 @@
-from opsagent.pricing import cost_usd
 import pytest
+
+from opsagent.pricing import cost_usd
 
 MODEL = "claude-haiku-5-5"
 cases = [

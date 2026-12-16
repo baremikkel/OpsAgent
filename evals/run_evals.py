@@ -1,15 +1,16 @@
+import json
+import os
+import time
+from datetime import datetime
 from pathlib import Path
 
-from datetime import datetime
-import time
 from dotenv import load_dotenv
-import os, json
-from opsagent.explain_log import analyze_log
-
 from pydantic import ValidationError
-from opsagent.schemas import LogAnalysis
+
 from opsagent.evaluation import normalize
+from opsagent.explain_log import analyze_log
 from opsagent.pricing import PRICES, cost_usd
+from opsagent.schemas import LogAnalysis
 
 load_dotenv()
 
@@ -137,7 +138,7 @@ def usage_total(results: list):
     }
     for result in results:
         values = {**result.get("usage", {}), "seconds": result.get("seconds", 0)}
-        for key in total_usage.keys():
+        for key in total_usage:
             total_usage[key] += values.get(key) or 0
     total_usage["seconds"] = round(total_usage["seconds"], 2)
     return total_usage

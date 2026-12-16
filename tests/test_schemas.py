@@ -1,7 +1,7 @@
+import pytest
 from pydantic import ValidationError
 
 from opsagent.schemas import LogAnalysis
-import pytest
 
 # Gyldigt udgangspunkt. Hver test kopierer det og ændrer ét felt: {**VALID, felt: værdi}
 VALID = {

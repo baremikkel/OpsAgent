@@ -1,5 +1,7 @@
 from chromadb.errors import NotFoundError
+
 from opsagent.rag import index
+
 
 def search_docs(query: str) -> list[dict]:
     try:

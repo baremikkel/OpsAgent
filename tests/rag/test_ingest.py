@@ -2,6 +2,7 @@ import os
 import subprocess
 
 import pytest
+
 from opsagent.rag import ingest
 
 SIDEHOVED = "SYSTEMCTL(1)          systemctl          SYSTEMCTL(1)"

@@ -4,6 +4,7 @@ import subprocess
 
 from opsagent.config import load_path
 from opsagent.rag.chunking import Chunk, chunk_blocks
+
 TIMEOUT = 10
 MANWIDTH = 150
 RUNBOOK_PATTERN = "*.md"

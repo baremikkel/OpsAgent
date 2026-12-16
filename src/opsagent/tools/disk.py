@@ -6,7 +6,7 @@ blocked_fstypes = {
     "overlay"
 }
 
-def check_disk():
+def check_disk() -> list:
     mountpoints = [x.mountpoint for x in psutil.disk_partitions() if x.fstype not in blocked_fstypes]
     disk_usage_list = []
     for mountpoint in mountpoints:

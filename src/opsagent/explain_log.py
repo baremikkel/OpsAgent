@@ -1,9 +1,12 @@
-from dotenv import load_dotenv
+import os
+import subprocess
+import sys
+
 from anthropic import Anthropic
 from anthropic.types import Usage
-import os, subprocess, sys
-
+from dotenv import load_dotenv
 from pydantic import ValidationError
+
 from opsagent.schemas import LogAnalysis
 
 load_dotenv()

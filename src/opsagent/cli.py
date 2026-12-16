@@ -1,10 +1,11 @@
 from collections import deque
-
-import typer
 from pathlib import Path
 from typing import Annotated
-from opsagent.explain_log import analyze_log
+
+import typer
+
 from opsagent.agent import agent_chat
+from opsagent.explain_log import analyze_log
 
 app = typer.Typer()
 

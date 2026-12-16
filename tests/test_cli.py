@@ -1,7 +1,9 @@
+import pytest
+from typer.testing import CliRunner
+
 from opsagent.cli import app
 from opsagent.schemas import LogAnalysis
-from typer.testing import CliRunner
-import pytest
+
 runner = CliRunner()
 
 bad_usage_cases = [

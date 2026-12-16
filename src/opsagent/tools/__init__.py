@@ -1,8 +1,8 @@
-from .disk import check_disk, CHECK_DISK_TOOL
-from .processes import top_processes, TOP_PROCESSES_TOOL
-from .logs import read_log, READ_LOG_TOOL
-from .services import service_status, SERVICE_STATUS_TOOL
-from .search import search_docs, SEARCH_DOCS_TOOL
+from .disk import CHECK_DISK_TOOL, check_disk
+from .logs import READ_LOG_TOOL, read_log
+from .processes import TOP_PROCESSES_TOOL, top_processes
+from .search import SEARCH_DOCS_TOOL, search_docs
+from .services import SERVICE_STATUS_TOOL, service_status
 
 TOOL_SCHEMAS = [CHECK_DISK_TOOL, TOP_PROCESSES_TOOL, READ_LOG_TOOL, SERVICE_STATUS_TOOL, SEARCH_DOCS_TOOL]
 TOOL_FUNCTIONS = {

@@ -1,5 +1,6 @@
-from opsagent.evaluation import normalize
 import pytest
+
+from opsagent.evaluation import normalize
 
 cases = [
     # én regel hver
