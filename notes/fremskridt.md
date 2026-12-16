@@ -5,7 +5,7 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 10 af 26 plandage færdige · Næste plandag: P11 · 2 dage bagud (P11 var planlagt 11/12)
+**Status:** 12 af 26 plandage færdige · Næste plandag: P13 · 1 dag bagud (P13 var planlagt 14/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
@@ -20,8 +20,8 @@
 - [x] P08 · 8/12 · Flere værktøjer og godt værktøjsdesign ✅ 2026-12-08
 - [x] P09 · 9/12 · ReAct-løkken ✅ 2026-12-09
 - [x] P10 · 10/12 · RAG, del 1 (indeksering) ✅ 2026-12-14 (Læst/Kursus står stadig tomme)
-- [ ] P11 · 11/12 · RAG, del 2 (søgning som værktøj) 🟡 delvist: `search_docs` og eval med baseline (5/9 @3) er lavet; hybrid søgning (BM25 + RRF, kun skelet), indeks i opstest og Læst/Kursus mangler
-- [ ] P12 · 12/12 · Projektdag: fejlscenarier
+- [x] P11 · 11/12 · RAG, del 2 (søgning som værktøj) ✅ 2026-12-15
+- [x] P12 · 12/12 · Projektdag: fejlscenarier ✅ 2026-12-15
 
 ## Uge 51: MCP og sikkerhed
 - [ ] P13 · 14/12 · Introduktion til MCP
