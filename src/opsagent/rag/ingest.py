@@ -71,13 +71,11 @@ ITEM_INDENT = 7
 def get_indent(line: str) -> int:
     return len(line) - len(line.lstrip())
 
-
 def next_indent(lines: list[str], i: int) -> int:
     for j in range(i + 1, len(lines)):
         if lines[j].strip():
             return get_indent(lines[j])
     return 0
-
 
 def content_paths(lines: list[str]) -> list[tuple[tuple[str, ...], str]]:
     levels: list[str | None] = [None, None, None]
@@ -118,7 +116,6 @@ def content_paths(lines: list[str]) -> list[tuple[tuple[str, ...], str]]:
 MARKDOWN_HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")  # "## Undersøg" → ("##", "Undersøg")
 CODE_FENCE = "```"
 
-
 def markdown_paths(text: str) -> list[tuple[tuple[str, ...], str]]:
     """Deler en Markdown-runbook op i blokke: (overskriftssti, tekst).
 
@@ -153,7 +150,6 @@ def markdown_paths(text: str) -> list[tuple[tuple[str, ...], str]]:
 
     save_block()
     return result
-
 
 def load_runbooks():
     runbook_path = load_path("runbooks")
