@@ -5,7 +5,7 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 15 af 26 plandage færdige · Næste plandag: P16 · på planen (P16 er planlagt 17/12)
+**Status:** 16 af 26 plandage færdige · Næste plandag: P17 · på planen (P17 er planlagt 18/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
@@ -27,7 +27,7 @@
 - [x] P13 · 14/12 · Introduktion til MCP ✅ 2026-12-16
 - [x] P14 · 15/12 · Byg OpsAgents MCP-server ✅ 2026-12-16
 - [x] P15 · 16/12 · Resources og prompts, og kobling til Claude ✅ 2026-12-16 (Læst og læringspunkter for P15 mangler)
-- [ ] P16 · 17/12 · MCP for viderekomne
+- [x] P16 · 17/12 · MCP for viderekomne ✅ 2026-12-17 (Læst og Kursus mangler)
 - [ ] P17 · 18/12 · Sikkerhed
 - [ ] P18 · 19/12 · Projektdag med Claude Code
 
