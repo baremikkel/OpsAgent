@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Annotated, Any
+import argparse
 
 from mcp.server import MCPServer
 from pydantic import Field
@@ -21,7 +22,7 @@ def check_disk() -> list[dict]:
 def read_log(service: Annotated[str, Field(description=get_desc(tools.READ_LOG_TOOL, "service"))],
             lines: Annotated[int, Field(description=get_desc(tools.READ_LOG_TOOL, "lines"))] = 100) -> str:
     return tools.read_log(service, lines)
-    
+
 @mcp.tool(title="Top CPU resources demanding process tool", description=tools.TOP_PROCESSES_TOOL["description"])
 def top_processes(n: Annotated[int, Field(description=get_desc(tools.TOP_PROCESSES_TOOL, "n"))] = 10) -> list[dict]:
     return tools.top_processes(n)
@@ -68,8 +69,6 @@ def get_index() -> list[dict[str, str]]:
 )
 def run_book(runbook: str) -> str:
     runbooks = available_runbooks()
-    # Slå navnet op i tilladelseslisten i stedet for at bygge en sti ud fra klientens input.
-    # Så kan f.eks. "../pyproject" ikke læse filer uden for runbooks-mappen.
     if runbook not in runbooks:
         raise ValueError(f"Unknown runbook: {runbook!r}. See runbooks://index.")
     return runbooks[runbook].read_text(encoding="utf-8")
@@ -103,6 +102,9 @@ Svar i dette format:
 - **Forslag:** konkrete trin, som et menneske kan udføre, og hvordan de bekræfter, at det virker.
 """
 
-
 if __name__ == "__main__":
-    mcp.run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--transport", choices=["stdio", "streamable-http"], default="stdio")
+    parser.add_argument("--host", default="127.0.0.1")
+    args = parser.parse_args()
+    mcp.run(transport=args.transport, host=args.host)
