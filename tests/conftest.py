@@ -5,8 +5,17 @@ import chromadb
 import pytest
 from chromadb.errors import NotFoundError
 
+from opsagent import audit
 from opsagent.rag import index
 from opsagent.rag.chunking import Chunk
+
+
+@pytest.fixture(autouse=True)
+def audit_log(tmp_path, monkeypatch):
+    """Skriv audit-loggen til en midlertidig fil, så ingen test rører den rigtige."""
+    path = tmp_path / "logs" / "audit.log"
+    monkeypatch.setattr(audit, "load_path", lambda name: path)
+    return path
 
 
 class FakeRun:

@@ -5,6 +5,7 @@ import sys
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
+from opsagent.audit import write_entry
 from opsagent.config import load_tools
 from opsagent.tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
 
@@ -43,7 +44,10 @@ client = Anthropic()
 
 def run_tool(tool_name, tool_input):
     if tool_name not in TOOL_FUNCTIONS:
-        raise ValueError(f"Ukendt værktøj: {tool_name}")
+        error = ValueError(f"Ukendt værktøj: {tool_name}")
+        # Når aldrig frem til en funktion med @audited, men et forsøg på et ukendt værktøj er værd at se.
+        write_entry(tool_name, tool_input, error)
+        raise error
     return TOOL_FUNCTIONS[tool_name](**tool_input)
 
 def run_tools(message):

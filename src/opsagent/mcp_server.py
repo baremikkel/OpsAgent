@@ -1,6 +1,6 @@
+import argparse
 from pathlib import Path
 from typing import Annotated, Any
-import argparse
 
 from mcp.server import MCPServer
 from pydantic import Field
@@ -69,6 +69,8 @@ def get_index() -> list[dict[str, str]]:
 )
 def run_book(runbook: str) -> str:
     runbooks = available_runbooks()
+    # Navnet kommer fra klienten, så det bruges kun til at slå op i listen over kendte runbooks og
+    # aldrig til at bygge en sti. Ellers kunne "../pyproject" læse filer uden for mappen.
     if runbook not in runbooks:
         raise ValueError(f"Unknown runbook: {runbook!r}. See runbooks://index.")
     return runbooks[runbook].read_text(encoding="utf-8")
