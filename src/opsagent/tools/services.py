@@ -22,7 +22,7 @@ def service_status(name: str) -> dict[str, str]:
 
     systemctl = ["systemctl", "show", name, "--no-pager", "--property", ",".join(PROPERTIES)]
     try:
-        system_status = subprocess.run(systemctl, capture_output=True, text=True, timeout=TIMEOUT)
+        system_status = subprocess.run(systemctl, capture_output=True, text=True, check=False, timeout=TIMEOUT)
     except subprocess.TimeoutExpired as te:
         raise TimeoutError(f"systemctl did not respond within {TIMEOUT} seconds") from te
 

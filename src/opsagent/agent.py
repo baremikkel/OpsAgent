@@ -72,6 +72,8 @@ def run_tools(message):
                 "is_error": False
             }
 
+        # Bred med vilje: Enhver fejl i et værktøj skal blive til et tool_result, så modellen kan
+        # reagere på den, i stedet for at hele agenten vælter. Stacktracen logges, så bugs kan findes.
         except Exception as e:
             tool_result_block = {
                 "type": "tool_result",
@@ -79,6 +81,7 @@ def run_tools(message):
                 "content": f"Error: {e}",
                 "is_error": True
             }
+            logger.exception("Værktøjet %s fejlede med input %s", tool_request.name, tool_request.input)
 
         tool_result_blocks.append(tool_result_block)
 
@@ -119,10 +122,11 @@ def agent_chat(message: str) -> str:
             system=SYSTEM_PROMPT,
         )
 
-        log_react_thoughts(round_no, response.content)
-
         if response.stop_reason != "tool_use":
+            # Den sidste runde er selve svaret, som kalderen viser. Logges det også her, ses det to gange.
             return "".join(block.text for block in response.content if block.type == "text")
+
+        log_react_thoughts(round_no, response.content)
 
         conversation.append({"role": "assistant", "content": response.content})
         tool_response = run_tools(response)

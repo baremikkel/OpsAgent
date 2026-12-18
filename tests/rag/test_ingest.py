@@ -74,18 +74,7 @@ def test_replace_vertical_lines(lines, expected):
 
 # load_man_page: subprocess.run er erstattet af fake_run (tests/conftest.py)
 
-FALSK_MAN_SIDE = "\n".join([
-    SIDEHOVED,
-    "",
-    "NAME",
-    "       systemctl - Control the systemd system",
-    "",
-    "           ┌───────┬─────────┐",
-    "           │ State │ Meaning │",
-    "           └───────┴─────────┘",
-    "",
-    SIDEFOD,
-]) + "\n"
+FALSK_MAN_SIDE = f"{SIDEHOVED}\n\nNAME\n       systemctl - Control the systemd system\n\n           ┌───────┬─────────┐\n           │ State │ Meaning │\n           └───────┴─────────┘\n\n{SIDEFOD}" + "\n"
 
 
 def test_load_man_page_full_chain(fake_run):
@@ -272,23 +261,7 @@ def test_content_paths_known_limitation_example_after_line_on_7():
 
 def test_content_paths_on_full_chain(fake_run):
     """Hele kæden: load_man_page renser, content_paths deler op. Tabellen står under et punkt, som i de rigtige sider."""
-    fake_run.respond(stdout="\n".join([
-        SIDEHOVED,
-        "",
-        "NAME",
-        "       systemctl - Control the systemd system",
-        "",
-        "COMMANDS",
-        "   Unit Commands",
-        "       list-units [PATTERN...]",
-        "           List units.",
-        "",
-        "           ┌───────┬─────────┐",
-        "           │ State │ Meaning │",
-        "           └───────┴─────────┘",
-        "",
-        SIDEFOD,
-    ]) + "\n")
+    fake_run.respond(stdout=f"{SIDEHOVED}\n\nNAME\n       systemctl - Control the systemd system\n\nCOMMANDS\n   Unit Commands\n       list-units [PATTERN...]\n           List units.\n\n           ┌───────┬─────────┐\n           │ State │ Meaning │\n           └───────┴─────────┘\n\n{SIDEFOD}" + "\n")
     _, lines, _ = ingest.load_man_page("systemctl")
     assert ingest.content_paths(lines) == [
         (("NAME",), "systemctl - Control the systemd system"),
@@ -349,12 +322,7 @@ def test_load_runbooks_empty_dir(runbook_dir):
 def test_load_chunks_full_pipeline(fake_run, runbook_dir, monkeypatch):
     """Hele pipelinen uden man og uden de rigtige runbooks: én falsk man-side og én runbook."""
     monkeypatch.setattr(ingest, "MAN_PAGES", ["systemctl"])
-    fake_run.respond(stdout="\n".join([
-        SIDEHOVED,
-        "NAME",
-        "       systemctl - Control the systemd system",
-        SIDEFOD,
-    ]))
+    fake_run.respond(stdout=f"{SIDEHOVED}\nNAME\n       systemctl - Control the systemd system\n{SIDEFOD}")
     (runbook_dir / "hoej-cpu.md").write_text("# Hoej CPU\n\n## Symptomer\n- load er hoej", encoding="utf-8")
 
     chunks = ingest.load_chunks()

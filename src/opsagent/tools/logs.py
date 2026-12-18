@@ -31,7 +31,7 @@ def read_log(service: str, lines: int = 100) -> str:
 
     journal = ["journalctl", "-u", service, "-n", str(lines), "--no-pager"]
     try:
-        log_message = subprocess.run(journal, capture_output=True, text=True, timeout=TIMEOUT)
+        log_message = subprocess.run(journal, capture_output=True, text=True, check=False, timeout=TIMEOUT)
     except subprocess.TimeoutExpired as te:
         raise TimeoutError(f"journalctl did not respond within {TIMEOUT} seconds") from te
 

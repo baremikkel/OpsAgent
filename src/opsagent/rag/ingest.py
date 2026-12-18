@@ -50,7 +50,7 @@ def load_man_page(name: str) -> tuple[str, list[str], str | None]:
     env["MANWIDTH"] = str(MANWIDTH)
     man_command = [ "man", name,]
     try:
-        man_page = subprocess.run(man_command, env=env, capture_output=True, text=True, timeout=TIMEOUT)
+        man_page = subprocess.run(man_command, env=env, capture_output=True, text=True, timeout=TIMEOUT, check=False)
     except subprocess.TimeoutExpired as te:
         raise TimeoutError(f"man command did not respond within {TIMEOUT} seconds") from te
 

@@ -1,7 +1,7 @@
+import logging
 from collections import deque
 from pathlib import Path
 from typing import Annotated
-import logging
 
 import typer
 
@@ -22,7 +22,7 @@ def analyze(logfile: Annotated[Path, typer.Argument(exists=True, dir_okay=False)
         typer.echo("Log filen er tom", err=True)
         raise typer.Exit(code=1)
     
-    analysis, usage = analyze_log("".join(log))
+    analysis, _usage = analyze_log("".join(log))
     print(analysis.model_dump_json(indent=2))
 
 @app.command()

@@ -5,6 +5,7 @@ Flow:  content_paths / markdown_paths  →  chunk_blocks(...)  →  list[Chunk] 
                                          ├─ split_text   (rekursiv opdeling: afsnit → linjer → ord → tegn)
                                          └─ add_overlap  (slutningen af chunk N foran chunk N+1)
 """
+import itertools
 import math
 from dataclasses import dataclass
 
@@ -125,7 +126,7 @@ def add_overlap(chunks: list[str], overlap_tokens: int) -> list[str]:
         return list(chunks)
 
     result = chunks[:1]
-    for previous, chunk in zip(chunks, chunks[1:]):
+    for previous, chunk in itertools.pairwise(chunks):
         overlap = tail(previous, overlap_tokens)
         result.append(overlap + OVERLAP_SEPARATOR + chunk if overlap else chunk)
     return result
