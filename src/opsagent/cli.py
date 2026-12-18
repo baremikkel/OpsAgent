@@ -1,6 +1,7 @@
 from collections import deque
 from pathlib import Path
 from typing import Annotated
+import logging
 
 import typer
 
@@ -8,6 +9,8 @@ from opsagent.agent import agent_chat
 from opsagent.explain_log import analyze_log
 
 app = typer.Typer()
+logging.basicConfig()
+logging.getLogger("opsagent").setLevel(logging.INFO)
 
 @app.command()
 def analyze(logfile: Annotated[Path, typer.Argument(exists=True, dir_okay=False)], last: Annotated[int, typer.Option(min=1)] = 50):

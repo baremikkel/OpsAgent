@@ -17,7 +17,7 @@ MAX_ERROR_CHARS = 500
 def write_entry(tool: str, arguments: dict[str, Any], error: Exception | None = None, duration_ms: int = 0) -> None:
     """Append one tool call to the audit log.
 
-    Værktøjets svar logges ikke: det kan indeholde følsomme loglinjer og fylder meget.
+    Værktøjets svar logges ikke: Det kan clutter log-filen og kan indeholde sensitiv infomation.
     """
     entry = {
         "time": datetime.now(UTC).isoformat(timespec="milliseconds"),
@@ -39,8 +39,6 @@ def write_entry(tool: str, arguments: dict[str, Any], error: Exception | None = 
         with os.fdopen(fd, "a", encoding="utf-8") as file:
             file.write(line)
     except OSError as e:
-        # Værktøjerne skal også virke, når disken er fuld, for det er netop en fejl, agenten skal finde.
-        # stderr, fordi stdout er selve protokollen, når MCP-serveren kører over stdio.
         print(f"ADVARSEL: kunne ikke skrive til audit-loggen: {e}", file=sys.stderr)
 
 

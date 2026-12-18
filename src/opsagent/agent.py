@@ -1,6 +1,6 @@
 import json
+import logging
 import os
-import sys
 
 from anthropic import Anthropic
 from dotenv import load_dotenv
@@ -37,6 +37,8 @@ SYSTEM_PROMPT = """
     </Svarformulering>
 """
 
+
+logger = logging.getLogger(__name__)
 max_steps:int = load_tools()["max_steps"]
 observation_slices: int = load_tools()["observation_log_slice"]
 client = Anthropic()
@@ -79,16 +81,15 @@ def run_tools(message):
             }
 
         tool_result_blocks.append(tool_result_block)
-        
+
     return tool_result_blocks
 
 def log_react_thoughts(round_no, content: list):
-    # TODO: Ændre til python logging modul
     for block in content:
         if block.type == "text":
-            print(f"[Trin {round_no}] Tanke:", block.text, file=sys.stderr)
+            logger.info(f"[Trin {round_no}] Tanke: {block.text}")
         elif block.type == "tool_use":
-            print(f"[Trin {round_no}] Handling:", block.name, block.input, file=sys.stderr)
+            logger.info(f"[Trin {round_no}] Handling: {block.name}, {block.input}")
 
 def log_react_observation(round_no, tool_results: list, response):
     tools = {}
@@ -102,9 +103,9 @@ def log_react_observation(round_no, tool_results: list, response):
         if len(lines) > observation_slices:
             content_sliced += f"\n... ({len(lines) - observation_slices} linjer mere)"
         if result["is_error"] is True:
-            print(f"[Trin {round_no}] Observation:", "Tool brugt:",tools[result["tool_use_id"]], "Tool fejlede:",result["is_error"], "Indhold:", content_sliced, file=sys.stderr)
+            logger.warning(f"[Trin {round_no}] Observation: Tool brugt: {tools[result['tool_use_id']]} Tool fejlede: {result['is_error']} Indhold: {content_sliced}")
         else:
-            print(f"[Trin {round_no}] Observation:", "Tool brugt:",tools[result["tool_use_id"]], "Indhold:", content_sliced, file=sys.stderr)
+            logger.info(f"[Trin {round_no}] Observation: Tool brugt: {tools[result['tool_use_id']]} Indhold: {content_sliced}")
 
 def agent_chat(message: str) -> str:
     conversation = [{"role": "user", "content": message}]
@@ -123,7 +124,7 @@ def agent_chat(message: str) -> str:
         if response.stop_reason != "tool_use":
             return "".join(block.text for block in response.content if block.type == "text")
 
-        conversation.append({"role": "assistant", "content": response.content}) 
+        conversation.append({"role": "assistant", "content": response.content})
         tool_response = run_tools(response)
         conversation.append({"role": "user", "content": tool_response})
         log_react_observation(round_no,tool_response, response)

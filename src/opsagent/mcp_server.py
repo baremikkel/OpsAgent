@@ -6,6 +6,7 @@ from mcp.server import MCPServer
 from pydantic import Field
 
 from opsagent import tools
+from opsagent.audit import audited
 from opsagent.config import load_path
 from opsagent.rag.ingest import RUNBOOK_PATTERN
 
@@ -67,6 +68,7 @@ def get_index() -> list[dict[str, str]]:
     description="One runbook as Markdown. See runbooks://index for valid names.",
     mime_type="text/markdown",
 )
+@audited
 def run_book(runbook: str) -> str:
     runbooks = available_runbooks()
     # Navnet kommer fra klienten, så det bruges kun til at slå op i listen over kendte runbooks og
