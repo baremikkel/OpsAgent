@@ -7,3 +7,7 @@
 # Python- og konfigurationsfiler køres på Linux, så brug også LF her
 *.py text eol=lf
 *.toml text eol=lf
+
+# GitHub Actions-workflows
+*.yaml text eol=lf
+*.yml text eol=lf

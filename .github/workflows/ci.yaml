@@ -1,0 +1,20 @@
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: uv setup
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+      - name: install required python packages
+        run: uv sync --locked
+      - name: linting check
+        run: uv run ruff check
+      - name: load config
+        run: cp config.example.toml config.local.toml
+      - name: running pytest
+        run: uv run pytest
