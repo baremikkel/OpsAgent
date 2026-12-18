@@ -5,7 +5,7 @@
 - `[ ]` ikke startet · `[ ] … 🟡 delvist: <hvad mangler>` startet · `[x] … ✅ <dato>` færdig
 - **Opdateres af `/dagsreview`.** Du kan også rette den selv.
 
-**Status:** 16 af 26 plandage færdige · Næste plandag: P17 · på planen (P17 er planlagt 18/12)
+**Status:** 17 af 26 plandage færdige · Næste plandag: P18 · 1 dag foran planen (P18 er planlagt 19/12)
 
 ## Uge 49: Grundlaget i Claude API'et
 - [x] P01 · 30/11 · Opsætning ✅ 2026-12-01
@@ -27,8 +27,8 @@
 - [x] P13 · 14/12 · Introduktion til MCP ✅ 2026-12-16
 - [x] P14 · 15/12 · Byg OpsAgents MCP-server ✅ 2026-12-16
 - [x] P15 · 16/12 · Resources og prompts, og kobling til Claude ✅ 2026-12-16 (Læst og læringspunkter for P15 mangler)
-- [x] P16 · 17/12 · MCP for viderekomne ✅ 2026-12-17 (Læst og Kursus mangler)
-- [ ] P17 · 18/12 · Sikkerhed
+- [x] P16 · 17/12 · MCP for viderekomne ✅ 2026-12-17
+- [x] P17 · 18/12 · Sikkerhed ✅ 2026-12-17 (artiklen Mitigate jailbreaks mangler)
 - [ ] P18 · 19/12 · Projektdag med Claude Code
 
 ## Uge 52: Skills, kontekst og dokumentation

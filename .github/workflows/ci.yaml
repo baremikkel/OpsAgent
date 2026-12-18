@@ -7,7 +7,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7
       - name: uv setup
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.12"
       - name: install required python packages
