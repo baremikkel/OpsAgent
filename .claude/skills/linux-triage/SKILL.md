@@ -28,7 +28,7 @@ Gå frem i denne rækkefølge:
   - Tjek stadig services og logs, når disken er et problem. En fuld disk får ofte services til at fejle.
   - Værktøjet viser ikke inodes. Står der "No space left on device" i loggen, selvom der er plads, så foreslå brugeren at køre `df -i`.
 2. **Services:** `service_status`
-  - Hvis brugeren ikke nævner en service, tjek alle de services, som `service_status` tillader. Navnene står i værktøjets skema.
+  - Hvis brugeren ikke nævner en service, tjek `nginx`, `ssh` og `cron`. Afviser værktøjet et navn, står de tilladte navne i fejlbeskeden. Led ikke efter dem andre steder.
   - **Unormalt:** `ActiveState` er `failed` eller `activating`, `SubState` er `auto-restart`, `Result` er andet end `success`, eller `NRestarts` er over 0.
   - `inactive` med `Result=success` er ikke et crash. Servicen er stoppet normalt eller aldrig startet. Spørg brugeren, om det er med vilje.
   - Hvis alle services ser rigtige ud, rapportér det, og gå videre.
